@@ -73,7 +73,10 @@ const CocktailWorkshops = () => {
       {/* Hero (A) */}
       <section className="ws-hero">
         <div className="ws-hero__text">
-          <h1 className="ws-hero__title">Cocktail Workshops</h1>
+          <h1 className="ws-hero__title">
+            <span className="ws-hero__title-pink">Shake, Stir &amp; Sip!</span>
+            <span>Cocktail Workshops</span>
+          </h1>
           <p className="ws-hero__lead">{LEAD}</p>
           <div className="ws-hero__cta">
             <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
