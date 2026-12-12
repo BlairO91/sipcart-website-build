@@ -9,7 +9,7 @@ import menuImg from "@/assets/workshops/menu.webp";
 import icon8 from "@/Icons/8.png";
 import icon9 from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import g1 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp";
-import g2 from "@/assets/Photos/olivie-strauss-eUrGZhIeHao-unsplash.webp";
+import g2 from "@/assets/Photos/cocktail-flight-daisies.webp";
 import g3 from "@/assets/Photos/lychee-martinis.webp";
 import g4 from "@/assets/Photos/toa-heftiba-FpjYO4a-PP8-unsplash.webp";
 import g5 from "@/assets/gallery-3.webp";
