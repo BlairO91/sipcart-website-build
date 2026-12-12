@@ -9,7 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import logo from "@/assets/logo.png";
-import ctaCartImg from "@/assets/Photos/sip-cart-backyard.webp";
+import ctaCartImg from "@/assets/Photos/sip-cart-umbrella.webp";
 import heroSlide1 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp";
 import heroSlide2 from "@/assets/Photos/IMG_1366.webp";
 import heroSlide3 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
@@ -752,7 +752,7 @@ const Index = () => {
       {/* ── MID CTA (2-grid) ── */}
       <section className="sc-mid-cta-grid">
         <div className="sc-mid-cta-grid__img">
-          <img src={ctaCartImg} alt="The Sip Cart bar set up in a backyard with florals and a pink cocktail" />
+          <img src={ctaCartImg} alt="The Sip Cart bar under a fringed umbrella in a garden, with florals and wine on ice" />
         </div>
         <div className="sc-mid-cta-grid__content" style={{ backgroundImage: `url(${reviewBgImg})` }}>
           <div className="sc-mid-cta-grid__inner sc-reveal">
