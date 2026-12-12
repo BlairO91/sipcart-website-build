@@ -115,3 +115,4 @@
 
 /* What's Included intro: wide enough to sit on two balanced lines */
 .wsa-included .sc-section__sub { max-width: 860px !important; text-wrap: balance; }
+.ws-menu__text { text-wrap: balance; }
