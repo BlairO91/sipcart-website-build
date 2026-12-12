@@ -42,7 +42,7 @@ import icon9 from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import icon10 from "@/Icons/10.png";
 import icon11 from "@/Icons/11.png";
 import brandPhoto1 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp";
-import brandPhoto2 from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
+import brandPhoto2 from "@/assets/Photos/dior-activation.webp";
 import brandPhoto3 from "@/assets/Photos/lychee-martinis.webp";
 import brandPhoto4 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
 import brandPhoto5 from "@/assets/Photos/margarita-tray.webp";
@@ -64,7 +64,7 @@ import photo8 from "@/assets/Photos/kateryna-hliznitsova-RdUYKST5clk-unsplash.we
 import photo9 from "@/assets/Photos/no-revisions-gA81ZTsql68-unsplash.webp";
 import photo10 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
 import photo11 from "@/assets/Photos/c-s-K1mPk3TBc5k-unsplash.webp";
-import photo12 from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
+import photo12 from "@/assets/Photos/dior-activation.webp";
 import photo13 from "@/assets/Photos/alyona-yankovska-7EbGkOm8pWM-unsplash.webp";
 import photo14 from "@/assets/Photos/margarita-tray.webp";
 import photo15 from "@/assets/Photos/trinh-minh-th-9cPdsa-_7PI-unsplash.webp";

@@ -9,7 +9,7 @@ import howImg from "@/assets/gallery-10.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
 import icon9 from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
-import m2 from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
+import m2 from "@/assets/Photos/dior-activation.webp";
 import m3 from "@/assets/Photos/margarita-tray.webp";
 import { ABOUT, ADD_ONS, FAQ, GOOD_TO_KNOW, INCLUDES, InquirySection, LEAD, MENU_TEXT, OptionSwitcher, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./shared";
 
