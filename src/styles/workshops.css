@@ -112,3 +112,6 @@
 .ws-addons .sc-addons__grid { max-width: 1000px !important; grid-template-columns: repeat(4, 1fr); }
 .ws-addons .sc-addon { background: var(--sc-cream); border-color: var(--sc-cream); }
 @media (max-width: 760px) { .ws-addons .sc-addons__grid { grid-template-columns: 1fr 1fr; } }
+
+/* What's Included intro: wide enough to sit on two balanced lines */
+.wsa-included .sc-section__sub { max-width: 860px !important; text-wrap: balance; }
