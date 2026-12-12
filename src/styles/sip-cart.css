@@ -1704,3 +1704,9 @@ textarea.sc-typeform__input {
 }
 .sc-footer__links a { color: #fff; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
 .sc-footer__links a:hover { color: var(--sc-gold); }
+
+/* Add-on cards with a short supporting line */
+.sc-addon { flex-direction: column; gap: 4px; }
+.sc-addon__note { font-family: var(--sc-body); font-size: 0.8rem; line-height: 1.4; color: #7a6253; text-wrap: balance; }
+@media (min-width: 1101px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 901px) and (max-width: 1100px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
