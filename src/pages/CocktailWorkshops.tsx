@@ -9,7 +9,7 @@ import i6 from "@/Icons/6.png";
 import i7 from "@/Icons/7.png";
 import i8 from "@/Icons/8.png";
 import i10 from "@/Icons/10.png";
-import menuImg from "@/assets/workshops/menu.webp";
+import menuImg from "@/assets/Photos/passionfruit-margaritas.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
 import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
@@ -85,7 +85,7 @@ const CocktailWorkshops = () => {
           </div>
         </div>
         <div className="ws-hero__photos">
-          <img src={menuImg} alt="Passionfruit cocktails with sugared rims" className="ws-hero__big" />
+          <img src={menuImg} alt="Two passionfruit margaritas with spiced rims and gold picks" className="ws-hero__big" />
           <img src={smallImg} alt="Passionfruit and dragonfruit margaritas on a tray" className="ws-hero__small" />
         </div>
       </section>

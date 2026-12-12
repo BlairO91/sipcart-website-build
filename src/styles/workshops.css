@@ -135,3 +135,4 @@
 
 /* Closing call to action: no sparkle, intro on two balanced lines */
 .ws-cta .sc-section__sub { max-width: 860px !important; text-wrap: balance; }
+.ws-hero__big { object-position: 50% 62%; }
