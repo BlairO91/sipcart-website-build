@@ -108,3 +108,8 @@
 .wsa3__fine { text-align: center; }
 @media (max-width: 900px) { .wsa3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .wsa3 { grid-template-columns: 1fr 1fr; gap: 12px; } .wsa3__card { padding: 22px 14px; } .wsa3__card img { width: 48px; height: 48px; margin-bottom: 10px; } .wsa3__card h3 { font-size: 1.15rem; } .wsa3__card p { font-size: .9rem; } .wsa3__band { justify-content: center; text-align: center; } }
+
+/* Optional add-ons: homepage add-on tiles, four across */
+.ws-addons .sc-addons__grid { max-width: 1000px !important; grid-template-columns: repeat(4, 1fr); }
+.ws-addons .sc-addon { background: #fff; }
+@media (max-width: 760px) { .ws-addons .sc-addons__grid { grid-template-columns: 1fr 1fr; } }

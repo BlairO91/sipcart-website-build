@@ -118,14 +118,21 @@ const CocktailWorkshops = () => {
             <h2 className="ws-h2">The Cocktail Menu</h2>
             <p className="ws-menu__text">Guests will have the opportunity to choose three cocktails from our curated workshop menu.</p>
             <p className="ws-menu__text">{MENU_TEXT}</p>
-            <h3 className="wv-h3">Optional add-ons</h3>
-            <ul className="wv-pills wv-pills--left">
-              {ADD_ONS.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
           </div>
           <img src={menuPhoto} alt="A cocktail garnished with lime and edible flowers" loading="lazy" />
+        </div>
+      </section>
+
+      {/* Optional add-ons */}
+      <section className="sc-section wv-cream ws-addons">
+        <h2 className="sc-section__heading">Optional Add-Ons</h2>
+        <p className="sc-section__sub">Make your workshop even more memorable.</p>
+        <div className="sc-addons__grid">
+          {ADD_ONS.map((a) => (
+            <div className="sc-addon sc-reveal" key={a}>
+              <p className="sc-addon__name">{a}</p>
+            </div>
+          ))}
         </div>
       </section>
 
