@@ -123,7 +123,6 @@ const CocktailWorkshops = () => {
         <div className="ws-how ws-menu">
           <div>
             <h2 className="ws-h2">The Cocktail Menu</h2>
-            <p className="ws-menu__text">Guests will have the opportunity to choose three cocktails from our curated workshop menu.</p>
             <p className="ws-menu__text">{MENU_TEXT}</p>
           </div>
           <img src={menuPhoto} alt="A cocktail garnished with lime and edible flowers" loading="lazy" />
