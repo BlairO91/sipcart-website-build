@@ -2,9 +2,7 @@ import "../styles/sip-cart.css";
 import "../styles/build-your-bar.css";
 import "../styles/workshops-options.css";
 import "../styles/workshops.css";
-import { useLocation } from "react-router-dom";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { OccasionArches, OccasionFramed, OccasionList, OccasionSwitcher, useScrollToOccasions } from "./workshops/OccasionOptions";
 import i3 from "@/Icons/3.png";
 import i5 from "@/Icons/5.png";
 import i6 from "@/Icons/6.png";
@@ -68,8 +66,6 @@ const AboutSections = () => (
 
 const CocktailWorkshops = () => {
   useHomepageEffects();
-  const occ = Number(new URLSearchParams(useLocation().search).get("occ")) || 0;
-  useScrollToOccasions(occ);
 
   return (
     <div className="sip-cart byb wv ws">
@@ -98,10 +94,8 @@ const CocktailWorkshops = () => {
 
       <AboutSections />
 
-      {/* Choose your occasion: current design is B; options ?occ=1|2|3 */}
-      <div id="occasions">
-        {occ === 1 ? <OccasionArches /> : occ === 2 ? <OccasionList /> : occ === 3 ? <OccasionFramed /> : (
-      <section className="sc-section">
+      {/* Choose your occasion (B, with rectangular photos) */}
+      <section className="sc-section" id="occasions">
         <h2 className="sc-section__heading">Choose Your Occasion</h2>
         <p className="sc-section__sub">Every workshop is customized to your celebration and theme.</p>
         <div className="ws-occasions">
@@ -116,8 +110,6 @@ const CocktailWorkshops = () => {
           ))}
         </div>
       </section>
-        )}
-      </div>
 
       {/* The Cocktail Menu */}
       <section className="sc-section wv-white">
@@ -168,7 +160,6 @@ const CocktailWorkshops = () => {
       {/* Call to action + form (C) */}
       <InquirySection className="ws-cta" />
       <SiteFooter />
-      <OccasionSwitcher current={occ} />
     </div>
   );
 };
