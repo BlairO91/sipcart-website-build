@@ -13,7 +13,7 @@ import menuImg from "@/assets/workshops/menu.webp";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
 import menuPhoto from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
-import { ABOUT, ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
+import { ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
 
 // Combined design (Dec 11): hero from mockup A (no sparkles, no rule, black heading),
 // About from mockup C's list layout, occasions from mockup B's round-photo grid,
@@ -35,13 +35,9 @@ const INCLUDES_SHORT = [
 /** About the Experience on its own, then What's Included as icon cards with the price band. */
 const AboutSections = () => (
   <>
-    <section className="sc-section wv-cream wsa-about">
-      <h2 className="sc-section__heading">About the Experience</h2>
-      <p className="sc-section__sub">{ABOUT}</p>
-    </section>
-    <section className="sc-section wv-white wsa-included">
+    <section className="sc-section wv-cream wsa-included">
       <h2 className="sc-section__heading">What's Included</h2>
-      <p className="sc-section__sub">Everything your group needs to shake, stir and sip.</p>
+      <p className="sc-section__sub">Our workshops give guests the opportunity to step behind the bar and learn how to make their own cocktails in a relaxed, social setting. Everything your group needs to shake, stir and sip.</p>
       <div className="wsa3">
         {INCLUDES_SHORT.map((x, i) => (
           <div className={`wsa3__card sc-reveal${i % 3 ? ` sc-reveal--delay-${i % 3}` : ""}`} key={x.t}>
@@ -94,7 +90,7 @@ const CocktailWorkshops = () => {
       <AboutSections />
 
       {/* Choose your occasion (B, with rectangular photos) */}
-      <section className="sc-section" id="occasions">
+      <section className="sc-section wv-white" id="occasions">
         <h2 className="sc-section__heading">Choose Your Occasion</h2>
         <p className="sc-section__sub">Every workshop is customized to your celebration and theme.</p>
         <div className="ws-occasions">
@@ -111,7 +107,7 @@ const CocktailWorkshops = () => {
       </section>
 
       {/* The Cocktail Menu */}
-      <section className="sc-section wv-white">
+      <section className="sc-section wv-cream">
         <div className="ws-how ws-menu">
           <div>
             <h2 className="ws-h2">The Cocktail Menu</h2>
@@ -123,7 +119,7 @@ const CocktailWorkshops = () => {
       </section>
 
       {/* Optional add-ons */}
-      <section className="sc-section wv-cream ws-addons">
+      <section className="sc-section wv-white ws-addons">
         <h2 className="sc-section__heading">Optional Add-Ons</h2>
         <p className="sc-section__sub">Make your workshop even more memorable.</p>
         <div className="sc-addons__grid">

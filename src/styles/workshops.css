@@ -96,9 +96,8 @@
 @media (max-width: 860px) { .ws-menu > div, .ws-menu img { grid-column: 1; grid-row: auto; } }
 
 /* ── About the Experience, then What's Included ── */
-.wsa-about .sc-section__sub { margin-bottom: 0; font-size: 1.2rem; line-height: 1.8; }
 .wsa3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.wsa3__card { background: var(--sc-cream); border-radius: var(--sc-radius); padding: 36px 28px; text-align: center; }
+.wsa3__card { background: #fff; border-radius: var(--sc-radius); padding: 36px 28px; text-align: center; }
 .wsa3__card img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 16px; display: block; }
 .wsa3__card h3 { font-family: var(--sc-serif); font-weight: 400; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 8px; }
 .wsa3__card p { font-size: 1rem; line-height: 1.6; color: #222; }
@@ -111,5 +110,5 @@
 
 /* Optional add-ons: homepage add-on tiles, four across */
 .ws-addons .sc-addons__grid { max-width: 1000px !important; grid-template-columns: repeat(4, 1fr); }
-.ws-addons .sc-addon { background: #fff; }
+.ws-addons .sc-addon { background: var(--sc-cream); border-color: var(--sc-cream); }
 @media (max-width: 760px) { .ws-addons .sc-addons__grid { grid-template-columns: 1fr 1fr; } }
