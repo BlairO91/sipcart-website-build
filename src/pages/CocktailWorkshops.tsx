@@ -35,7 +35,7 @@ const INCLUDES_SHORT = [
 /** About the Experience on its own, then What's Included as icon cards with the price band. */
 const AboutSections = () => (
   <>
-    <section className="sc-section wv-white wsa-about">
+    <section className="sc-section wv-cream wsa-about">
       <h2 className="sc-section__heading">About the Experience</h2>
       <p className="sc-section__sub">{ABOUT}</p>
     </section>

@@ -15,7 +15,7 @@
 
 /* Hero (A) */
 .ws-hero {
-  background: var(--sc-cream);
+  background: var(--sc-white);
   max-width: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -39,7 +39,7 @@
 .ws-hero__cta strong { font-family: var(--sc-serif); font-weight: 400; font-size: 1.8rem; }
 .ws-hero__photos { position: relative; height: clamp(420px, 44vw, 620px); }
 .ws-hero__big { position: absolute; right: 0; top: 0; width: 62%; height: 84%; object-fit: cover; border-radius: 28px; }
-.ws-hero__small { position: absolute; left: 0; bottom: 0; width: 46%; height: 55%; object-fit: cover; border-radius: 28px; border: 10px solid var(--sc-cream); }
+.ws-hero__small { position: absolute; left: 0; bottom: 0; width: 46%; height: 55%; object-fit: cover; border-radius: 28px; border: 10px solid var(--sc-white); }
 @media (max-width: 860px) {
   .ws-hero { grid-template-columns: 1fr; padding-top: calc(clamp(3rem, 6vw, 5.5rem) + 48px); padding-bottom: 56px; }
   .ws-hero__photos { height: 420px; }
@@ -97,7 +97,6 @@
 
 /* ── About the Experience, then What's Included ── */
 .wsa-about .sc-section__sub { margin-bottom: 0; font-size: 1.2rem; line-height: 1.8; }
-.wsa-about + .wsa-included { border-top: 1px solid #ece4da; }
 .wsa3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .wsa3__card { background: var(--sc-cream); border-radius: var(--sc-radius); padding: 36px 28px; text-align: center; }
 .wsa3__card img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 16px; display: block; }
