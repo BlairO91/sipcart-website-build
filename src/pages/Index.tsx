@@ -53,7 +53,7 @@ import gallery7 from "@/assets/gallery-7.webp";
 import gallery8 from "@/assets/gallery-8.webp";
 import gallery9 from "@/assets/gallery-9.webp";
 import gallery10 from "@/assets/gallery-10.webp";
-import photo1 from "@/assets/Photos/cocktail-flight-daisies.webp";
+import photo1 from "@/assets/Photos/daisy-coupes.webp";
 import photo2 from "@/assets/Photos/lychee-martinis.webp";
 import photo3 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp";
 import photo4 from "@/assets/Photos/toa-heftiba-FpjYO4a-PP8-unsplash.webp";
