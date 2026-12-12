@@ -2,7 +2,9 @@ import "../styles/sip-cart.css";
 import "../styles/build-your-bar.css";
 import "../styles/workshops-options.css";
 import "../styles/workshops.css";
+import { useLocation } from "react-router-dom";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { HowCards, HowFramed, HowSwitcher, HowTimeline, useScrollToHow } from "./workshops/HowOptions";
 import i3 from "@/Icons/3.png";
 import i5 from "@/Icons/5.png";
 import i6 from "@/Icons/6.png";
@@ -64,6 +66,8 @@ const AboutSections = () => (
 
 const CocktailWorkshops = () => {
   useHomepageEffects();
+  const how = Number(new URLSearchParams(useLocation().search).get("how")) || 0;
+  useScrollToHow(how);
 
   return (
     <div className="sip-cart byb wv ws">
@@ -142,7 +146,9 @@ const CocktailWorkshops = () => {
         </div>
       </section>
 
-      {/* How it works (C) */}
+      {/* How it works: current design is C; options ?how=1|2|3 */}
+      <div id="how">
+        {how === 1 ? <HowCards /> : how === 2 ? <HowTimeline /> : how === 3 ? <HowFramed img={howImg} /> : (
       <section className="sc-section wv-pink">
         <div className="ws-how">
           <img src={howImg} alt="Cocktails on The Sip Cart" loading="lazy" />
@@ -162,10 +168,13 @@ const CocktailWorkshops = () => {
           </div>
         </div>
       </section>
+        )}
+      </div>
 
       {/* Call to action + form (C) */}
       <InquirySection className="ws-cta" />
       <SiteFooter />
+      <HowSwitcher current={how} />
     </div>
   );
 };

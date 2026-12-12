@@ -130,3 +130,43 @@
   }
   .ws-hero__photos { height: min(clamp(420px, 44vw, 620px), calc(100svh - var(--nav-h) - 96px)); }
 }
+
+/* ── How It Works options (?how=1|2|3) ── */
+/* 1. Cards */
+.wsh1__grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.wsh1__grid li { background: var(--sc-white); border-radius: var(--sc-radius); padding: 36px 26px 34px; box-shadow: 0 4px 20px rgba(0,0,0,.04); }
+.wsh1__n { display: block; font-family: var(--sc-serif); font-size: 4rem; line-height: 1; color: var(--sc-blush); margin-bottom: 20px; }
+.wsh1__grid h3 { font-family: var(--sc-body); font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; color: #222; margin-bottom: 8px; }
+.wsh1__grid p { font-size: 1rem; line-height: 1.6; color: #222; }
+@media (max-width: 1000px) { .wsh1__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .wsh1__grid { grid-template-columns: 1fr; } .wsh1__n { font-size: 3rem; margin-bottom: 12px; } }
+
+/* 2. Timeline */
+.wsh2__line { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; text-align: center; }
+.wsh2__line::before { content: ""; position: absolute; top: 36px; left: 12.5%; right: 12.5%; height: 1px; background: #222; }
+.wsh2__line li { position: relative; }
+.wsh2__dot { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; background: var(--sc-white); border: 1px solid #222; font-family: var(--sc-serif); font-size: 2.2rem; line-height: 1; color: #222; position: relative; }
+.wsh2__line h3 { font-family: var(--sc-serif); font-weight: 400; font-size: 1.45rem; text-transform: uppercase; letter-spacing: .03em; color: #222; margin-bottom: 8px; }
+.wsh2__line p { font-size: 1rem; line-height: 1.6; color: #222; max-width: 16rem; margin: 0 auto; }
+@media (max-width: 860px) {
+  .wsh2__line { grid-template-columns: 1fr; gap: 28px; text-align: left; max-width: 520px !important; }
+  .wsh2__line::before { top: 28px; bottom: 28px; left: 27px; right: auto; width: 1px; height: auto; }
+  .wsh2__line li { display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; }
+  .wsh2__dot { width: 56px; height: 56px; font-size: 1.7rem; margin: 0; grid-row: 1 / span 2; }
+  .wsh2__line h3 { align-self: end; }
+  .wsh2__line p { margin: 0; max-width: none; }
+}
+
+/* 3. Framed card */
+.wsh3__wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.wsh3__photo { border-radius: 999px 999px 14px 14px; overflow: hidden; aspect-ratio: 4 / 5; }
+.wsh3__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wsh3__card { background: #fff; border: 2px solid #000; border-radius: var(--sc-radius); padding: clamp(32px, 5vw, 64px); }
+.wsh3__card ol { list-style: none; }
+.wsh3__card li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(0,0,0,.12); }
+.wsh3__card li:first-child { border-top: 0; padding-top: 4px; }
+.wsh3__card li > span { font-family: var(--sc-serif); font-size: 2.6rem; line-height: 1; color: var(--sc-blush); }
+.wsh3__card h3 { font-family: var(--sc-body); font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; color: #222; margin-bottom: 4px; }
+.wsh3__card p { font-size: 1.02rem; line-height: 1.6; color: #222; }
+@media (max-width: 860px) { .wsh3__wrap { grid-template-columns: 1fr; } .wsh3__photo { aspect-ratio: 4 / 3; border-radius: 999px 999px 14px 14px / 260px 260px 14px 14px; } }
+.wsh1 .sc-section__heading, .wsh2 .sc-section__heading { margin-bottom: 48px; }
