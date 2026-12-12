@@ -61,7 +61,7 @@ import photo5 from "@/assets/Photos/olena-bohovyk-JjGLEN7T8xI-unsplash.webp";
 import photo6 from "@/assets/Photos/svitlana-vexxZA_JNso-unsplash.webp";
 import photo7 from "@/assets/Photos/olivie-strauss-LW0cVdFc_Yk-unsplash.webp";
 import photo8 from "@/assets/Photos/kateryna-hliznitsova-RdUYKST5clk-unsplash.webp";
-import photo9 from "@/assets/Photos/no-revisions-gA81ZTsql68-unsplash.webp";
+import photo9 from "@/assets/Photos/floral-dragonfruit-cocktails.webp";
 import photo10 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
 import photo11 from "@/assets/Photos/c-s-K1mPk3TBc5k-unsplash.webp";
 import photo12 from "@/assets/Photos/dior-activation.webp";
