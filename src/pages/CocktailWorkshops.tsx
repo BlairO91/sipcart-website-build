@@ -15,7 +15,7 @@ import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
-import menuPhoto from "@/assets/Photos/fern-dior-bar.webp";
+import menuPhoto from "@/assets/Photos/dior-activation.webp";
 import { ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
 
 // Combined design (Dec 11): hero from mockup A (no sparkles, no rule, black heading),
@@ -126,7 +126,7 @@ const CocktailWorkshops = () => {
             <h2 className="ws-h2">The Cocktail Menu</h2>
             <p className="ws-menu__text">{MENU_TEXT}</p>
           </div>
-          <img src={menuPhoto} alt="Fern behind The Sip Cart bar at a Dior event with three cocktails" loading="lazy" />
+          <img src={menuPhoto} alt="Signature cocktails garnished with citrus and daisies at a Dior event" loading="lazy" />
         </div>
       </section>
 

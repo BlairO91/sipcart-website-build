@@ -24,7 +24,7 @@ import corporateImg from "@/assets/corporate.webp";
 import birthdayImg from "@/assets/birthday.webp";
 import bridalImg from "@/assets/bridal.webp";
 import girlsnightImg from "@/assets/girlsnight.webp";
-import workshopFeatureImg from "@/assets/workshops/girls-night.webp";
+import workshopFeatureImg from "@/assets/Photos/fern-dior-bar.webp";
 import gallery1 from "@/assets/gallery-1.webp";
 import gallery2 from "@/assets/gallery-2.webp";
 import gallery3 from "@/assets/gallery-3.webp";
@@ -663,7 +663,7 @@ const Index = () => {
           ))}
         </div>
         <a className="sc-workshop-feature sc-reveal" href="/cocktail-workshops">
-          <img src={workshopFeatureImg} alt="" loading="lazy" />
+          <img src={workshopFeatureImg} alt="Fern behind The Sip Cart bar with three cocktails" loading="lazy" />
           <div className="sc-workshop-feature__body">
             <p className="sc-workshop-feature__eyebrow">New</p>
             <h3>Cocktail Workshops</h3>

@@ -1719,3 +1719,4 @@ textarea.sc-typeform__input {
 .sc-addon__note { font-family: var(--sc-body); font-size: 0.8rem; line-height: 1.4; color: #777; text-wrap: balance; }
 @media (min-width: 1101px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); } }
 @media (min-width: 901px) and (max-width: 1100px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
+.sc-workshop-feature img { object-position: 50% 42%; }
