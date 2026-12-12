@@ -1607,7 +1607,7 @@ textarea.sc-typeform__input {
 .sc-logo-bar {
   background: var(--sc-white);
   padding: 2.25rem 4% 2.5rem;
-  border-bottom: 1px solid rgba(118, 75, 54, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   text-align: center;
 }
 .sc-logo-bar__label {
@@ -1673,3 +1673,9 @@ textarea.sc-typeform__input {
 @media (min-width: 1100px) {
   .sc-logo-bar__track { max-width: 90rem; padding: 0; justify-content: space-between; flex-wrap: nowrap; gap: 2rem; }
 }
+
+/* Add-on cards: Fern's ten add-ons, five across on desktop */
+.sc-addon { flex-direction: column; gap: 4px; }
+.sc-addon__note { font-family: var(--sc-body); font-size: 0.8rem; line-height: 1.4; color: #777; text-wrap: balance; }
+@media (min-width: 1101px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 901px) and (max-width: 1100px) { .sc-addons__grid { grid-template-columns: repeat(5, 1fr); gap: 14px; } }

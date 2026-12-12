@@ -706,17 +706,20 @@ const Index = () => {
         <h4 className="sc-addons__sub sc-reveal">Customize your event with an add-on</h4>
         <div className="sc-addons__grid sc-reveal sc-reveal--delay-1">
           {[
-            "Extra Hour of Service",
-            "Extra Signature Cocktail / Mocktail",
-            "Espresso Martini Station",
-            "Hydration Station",
-            "Customized Framed Menu",
-            "Themed Bar Decor",
-            "Floral Styling",
-            "Glassware Rental",
-          ].map((addon, i) => (
-            <div className="sc-addon" key={i}>
-              <p className="sc-addon__name">{addon}</p>
+            { name: "Extra Hour(s) of Service" },
+            { name: "Michelada Station" },
+            { name: "Champagne & Cocktail Wall", note: "Champagne, margaritas, spritzes or your signature drink" },
+            { name: "Shot Cart" },
+            { name: "Event Staff & Cocktail Servers" },
+            { name: "Espresso Martini Station" },
+            { name: "Floral Styling" },
+            { name: "Welcome Drink Service" },
+            { name: "Champagne Tower" },
+            { name: "Custom Bar & Drink Branding", note: "Cart decals, personalized cups, edible drink toppers and branded ice" },
+          ].map((addon) => (
+            <div className="sc-addon" key={addon.name}>
+              <p className="sc-addon__name">{addon.name}</p>
+              {addon.note && <p className="sc-addon__note">{addon.note}</p>}
             </div>
           ))}
         </div>
