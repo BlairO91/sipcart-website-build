@@ -134,3 +134,5 @@
 .wsa4__card p { font-size: 1rem; line-height: 1.55; color: #222; }
 .wsa4 .wsa3__band { margin-top: 18px; }
 @media (max-width: 560px) { .wsa4__card { padding: 16px 18px; gap: 16px; } .wsa4__card img { width: 44px; height: 44px; } .wsa4__card h3 { font-size: 1.15rem; } }
+.wsa5 { max-width: none !important; margin: 0 !important; }
+.wsa5 .ws-fine { margin-top: 10px; }
