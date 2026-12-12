@@ -752,7 +752,7 @@ const Index = () => {
             <div className="sc-mid-cta-grid__text">
               <h2>Ready to elevate your next event?</h2>
               <p>From intimate backyard parties to large-scale celebrations, we bring a fully curated bar — tailored to your style, your guests, and your vision.</p>
-              <button className="sc-btn sc-btn--dark" onClick={() => scrollTo("quote")}>Request a Quote</button>
+              <button className="sc-btn sc-btn--primary" onClick={() => scrollTo("quote")}>Request a Quote</button>
             </div>
           </div>
         </div>
