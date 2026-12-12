@@ -656,8 +656,8 @@ const Index = () => {
         <a className="sc-workshop-feature sc-reveal" href="/cocktail-workshops">
           <img src={workshopFeatureImg} alt="" loading="lazy" />
           <div className="sc-workshop-feature__body">
-            <p className="sc-workshop-feature__eyebrow">New · Cocktail Workshops</p>
-            <h3>Shake, stir and sip!</h3>
+            <p className="sc-workshop-feature__eyebrow">New</p>
+            <h3>Cocktail Workshops</h3>
             <p>A hands-on cocktail-making experience for girls' nights, birthdays, bachelorettes, showers and team building. Starting at $80 per person.</p>
             <span className="sc-btn sc-btn--primary">Explore workshops</span>
           </div>
