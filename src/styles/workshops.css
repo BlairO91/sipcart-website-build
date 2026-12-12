@@ -116,3 +116,17 @@
 /* What's Included intro: wide enough to sit on two balanced lines */
 .wsa-included .sc-section__sub { max-width: 860px !important; text-wrap: balance; }
 .ws-menu__text { text-wrap: balance; }
+
+/* Hero fills the first screen on desktop, content centred below the nav */
+@media (min-width: 861px) {
+  .ws-hero {
+    --nav-h: calc(clamp(3rem, 6vw, 5.5rem) + 20px);
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding-top: calc(var(--nav-h) + 32px);
+    padding-bottom: 32px;
+    align-content: center;
+  }
+  .ws-hero__photos { height: min(clamp(420px, 44vw, 620px), calc(100svh - var(--nav-h) - 96px)); }
+}
