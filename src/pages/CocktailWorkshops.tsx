@@ -131,10 +131,38 @@ const AboutIcons = () => (
   </section>
 );
 
+/** 4: like 3, but one column of horizontal cards with the icon on the left. */
+const AboutIconRows = () => (
+  <section className="sc-section wv-white">
+    <h2 className="sc-section__heading">About the Experience</h2>
+    <p className="sc-section__sub">{ABOUT}</p>
+    <div className="wsa4">
+      {INCLUDES_SHORT.map((x, i) => (
+        <div className="wsa4__card sc-reveal" key={x.t}>
+          <img src={INCLUDE_ICONS[i]} alt="" />
+          <div>
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+          </div>
+        </div>
+      ))}
+      <div className="wsa3__band">
+        <p>
+          Starting at <strong>${WORKSHOP.fromPrice}</strong> per person
+        </p>
+        <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
+          Book a Workshop
+        </button>
+      </div>
+      <p className="ws-fine wsa3__fine">{FINE}</p>
+    </div>
+  </section>
+);
+
 const AboutSwitcher = ({ current }: { current: number }) => (
   <nav className="wv-switch" aria-label="About section options">
     <span>About section</span>
-    {[0, 1, 2, 3].map((n) => (
+    {[0, 1, 2, 3, 4].map((n) => (
       <a key={n} href={n ? `/cocktail-workshops?about=${n}#about` : "/cocktail-workshops#about"} aria-current={n === current ? "page" : undefined} style={n ? undefined : { width: "auto", padding: "0 10px", borderRadius: 999 }}>
         {n || "Now"}
       </a>
@@ -182,7 +210,7 @@ const CocktailWorkshops = () => {
 
       <div id="about">
       {/* About the Experience: current design is C's list */}
-      {about === 1 ? <AboutPriceCard /> : about === 2 ? <AboutPhoto /> : about === 3 ? <AboutIcons /> : (
+      {about === 1 ? <AboutPriceCard /> : about === 2 ? <AboutPhoto /> : about === 3 ? <AboutIcons /> : about === 4 ? <AboutIconRows /> : (
         <section className="sc-section wv-white">
         <div className="ws-about">
           <div>

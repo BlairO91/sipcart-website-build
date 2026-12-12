@@ -126,3 +126,11 @@
 .wsa3__fine { text-align: center; }
 @media (max-width: 900px) { .wsa3 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .wsa3 { grid-template-columns: 1fr 1fr; gap: 12px; } .wsa3__card { padding: 22px 14px; } .wsa3__card img { width: 48px; height: 48px; margin-bottom: 10px; } .wsa3__card h3 { font-size: 1.15rem; } .wsa3__card p { font-size: .9rem; } .wsa3__band { justify-content: center; text-align: center; } }
+
+.wsa4 { max-width: 760px !important; display: grid; gap: 14px; }
+.wsa4__card { display: flex; align-items: center; gap: 24px; background: var(--sc-cream); border-radius: var(--sc-radius); padding: 20px 28px; }
+.wsa4__card img { width: 56px; height: 56px; object-fit: contain; flex: none; }
+.wsa4__card h3 { font-family: var(--sc-serif); font-weight: 400; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 2px; }
+.wsa4__card p { font-size: 1rem; line-height: 1.55; color: #222; }
+.wsa4 .wsa3__band { margin-top: 18px; }
+@media (max-width: 560px) { .wsa4__card { padding: 16px 18px; gap: 16px; } .wsa4__card img { width: 44px; height: 44px; } .wsa4__card h3 { font-size: 1.15rem; } }
