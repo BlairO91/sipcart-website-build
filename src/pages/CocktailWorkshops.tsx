@@ -11,7 +11,7 @@ import i8 from "@/Icons/8.png";
 import i10 from "@/Icons/10.png";
 import menuImg from "@/assets/workshops/menu.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
-import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
+import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
 import menuPhoto from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
@@ -89,12 +89,13 @@ const CocktailWorkshops = () => {
         </div>
       </section>
 
-      {/* Statement banner in the homepage's review-banner style */}
-      <section className="sc-review-snippet ws-statement" style={{ backgroundImage: `url(${reviewBgImg})` }}>
+      {/* Testimonial, as on the homepage */}
+      <section className="sc-review-snippet" style={{ backgroundImage: `url(${reviewBgImg})` }}>
         <div className="sc-review-snippet__card sc-reveal">
-          <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--top-right" />
-          <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--bottom-right" />
-          <p>Perfect for girls' nights, birthday celebrations, bachelorette parties, bridal showers, corporate events and private gatherings.</p>
+          <img src={quoteIcon} className="sc-review-snippet__quote-icon" alt="" />
+          <blockquote>If you are looking for an elevated bartending experience with delicious and beautiful looking drinks, The Sip Cart is exactly what you need!</blockquote>
+          <img src={quoteIcon} className="sc-review-snippet__quote-icon sc-review-snippet__quote-icon--end" alt="" />
+          <p className="sc-review-snippet__name">— Victoria G.</p>
         </div>
       </section>
 
