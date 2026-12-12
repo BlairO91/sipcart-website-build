@@ -13,7 +13,7 @@ import menuImg from "@/assets/workshops/menu.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
 import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
-import smallImg from "@/assets/gallery-3.webp";
+import smallImg from "@/assets/Photos/margarita-tray.webp";
 import howImg from "@/assets/gallery-10.webp";
 import menuPhoto from "@/assets/Photos/dior-activation.webp";
 import { ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
@@ -86,7 +86,7 @@ const CocktailWorkshops = () => {
         </div>
         <div className="ws-hero__photos">
           <img src={menuImg} alt="Passionfruit cocktails with sugared rims" className="ws-hero__big" />
-          <img src={smallImg} alt="A cocktail being garnished" className="ws-hero__small" />
+          <img src={smallImg} alt="Passionfruit and dragonfruit margaritas on a tray" className="ws-hero__small" />
         </div>
       </section>
 
