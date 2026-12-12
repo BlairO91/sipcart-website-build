@@ -75,7 +75,6 @@ const CocktailWorkshops = () => {
       <section className="ws-hero">
         <div className="ws-hero__text">
           <h1 className="ws-hero__title">Cocktail Workshops</h1>
-          <p className="ws-hero__tag">Shake, stir and sip!</p>
           <p className="ws-hero__lead">{LEAD}</p>
           <div className="ws-hero__cta">
             <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
