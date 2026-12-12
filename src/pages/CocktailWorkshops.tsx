@@ -10,6 +10,8 @@ import i7 from "@/Icons/7.png";
 import i8 from "@/Icons/8.png";
 import i10 from "@/Icons/10.png";
 import menuImg from "@/assets/workshops/menu.webp";
+import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
+import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
 import menuPhoto from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
@@ -84,6 +86,15 @@ const CocktailWorkshops = () => {
         <div className="ws-hero__photos">
           <img src={menuImg} alt="Passionfruit cocktails with sugared rims" className="ws-hero__big" />
           <img src={smallImg} alt="A cocktail being garnished" className="ws-hero__small" />
+        </div>
+      </section>
+
+      {/* Statement banner in the homepage's review-banner style */}
+      <section className="sc-review-snippet ws-statement" style={{ backgroundImage: `url(${reviewBgImg})` }}>
+        <div className="sc-review-snippet__card sc-reveal">
+          <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--top-right" />
+          <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--bottom-right" />
+          <p>Perfect for girls' nights, birthday celebrations, bachelorette parties, bridal showers, corporate events and private gatherings.</p>
         </div>
       </section>
 

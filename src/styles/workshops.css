@@ -112,3 +112,7 @@
 .ws-addons .sc-addons__grid { max-width: 1000px !important; grid-template-columns: repeat(4, 1fr); }
 .ws-addons .sc-addon { background: var(--sc-cream); border-color: var(--sc-cream); }
 @media (max-width: 760px) { .ws-addons .sc-addons__grid { grid-template-columns: 1fr 1fr; } }
+
+/* Statement banner (homepage review-banner style) */
+.ws-statement .sc-review-snippet__card { position: relative; padding: clamp(56px, 7vw, 96px) clamp(28px, 8vw, 140px); }
+.ws-statement p { font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.45; color: #222; max-width: 52rem; margin: 0 auto; text-align: center; }
