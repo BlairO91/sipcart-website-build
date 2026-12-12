@@ -57,7 +57,7 @@ import photo1 from "@/assets/Photos/cocktail-flight-daisies.webp";
 import photo2 from "@/assets/Photos/lychee-martinis.webp";
 import photo3 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp";
 import photo4 from "@/assets/Photos/toa-heftiba-FpjYO4a-PP8-unsplash.webp";
-import photo5 from "@/assets/Photos/olena-bohovyk-JjGLEN7T8xI-unsplash.webp";
+import photo5 from "@/assets/Photos/his-hers-wedding-bar.webp";
 import photo6 from "@/assets/Photos/svitlana-vexxZA_JNso-unsplash.webp";
 import photo7 from "@/assets/Photos/olivie-strauss-LW0cVdFc_Yk-unsplash.webp";
 import photo8 from "@/assets/Photos/kateryna-hliznitsova-RdUYKST5clk-unsplash.webp";
