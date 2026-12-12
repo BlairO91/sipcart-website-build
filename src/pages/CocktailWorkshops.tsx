@@ -2,9 +2,7 @@ import "../styles/sip-cart.css";
 import "../styles/build-your-bar.css";
 import "../styles/workshops-options.css";
 import "../styles/workshops.css";
-import { useLocation } from "react-router-dom";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { HowCards, HowFramed, HowSwitcher, HowTimeline, useScrollToHow } from "./workshops/HowOptions";
 import i3 from "@/Icons/3.png";
 import i5 from "@/Icons/5.png";
 import i6 from "@/Icons/6.png";
@@ -13,6 +11,7 @@ import i8 from "@/Icons/8.png";
 import i10 from "@/Icons/10.png";
 import menuImg from "@/assets/workshops/menu.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
+import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
@@ -66,8 +65,6 @@ const AboutSections = () => (
 
 const CocktailWorkshops = () => {
   useHomepageEffects();
-  const how = Number(new URLSearchParams(useLocation().search).get("how")) || 0;
-  useScrollToHow(how);
 
   return (
     <div className="sip-cart byb wv ws">
@@ -146,35 +143,39 @@ const CocktailWorkshops = () => {
         </div>
       </section>
 
-      {/* How it works: current design is C; options ?how=1|2|3 */}
-      <div id="how">
-        {how === 1 ? <HowCards /> : how === 2 ? <HowTimeline /> : how === 3 ? <HowFramed img={howImg} /> : (
-      <section className="sc-section wv-pink">
-        <div className="ws-how">
+      {/* How it works: homepage mid-page card layout, ruled steps from option 3 */}
+      <section className="sc-mid-cta-grid ws-how2" id="how">
+        <div className="sc-mid-cta-grid__img">
           <img src={howImg} alt="Cocktails on The Sip Cart" loading="lazy" />
-          <div>
-            <h2 className="ws-h2">How It Works</h2>
-            <ol className="ws-how__steps">
-              {STEPS.map((s, i) => (
-                <li key={s.name}>
-                  <span>{i + 1}</span>
-                  <div>
-                    <h3>{s.name}</h3>
-                    <p>{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        </div>
+        <div className="sc-mid-cta-grid__content" style={{ backgroundImage: `url(${reviewBgImg})` }}>
+          <div className="sc-mid-cta-grid__inner sc-reveal">
+            <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--top-right" />
+            <img src={sparkleIcon} alt="" className="sc-mid-cta-icon sc-mid-cta-icon--bottom-right" />
+            <div className="sc-mid-cta-grid__text">
+              <h2>How It Works</h2>
+              <ol className="ws-how2__steps">
+                {STEPS.map((s, i) => (
+                  <li key={s.name}>
+                    <span>{i + 1}</span>
+                    <div>
+                      <h3>{s.name}</h3>
+                      <p>{s.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
+                Book a Workshop
+              </button>
+            </div>
           </div>
         </div>
       </section>
-        )}
-      </div>
 
       {/* Call to action + form (C) */}
       <InquirySection className="ws-cta" />
       <SiteFooter />
-      <HowSwitcher current={how} />
     </div>
   );
 };
