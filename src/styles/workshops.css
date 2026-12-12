@@ -80,13 +80,6 @@
 
 /* Call to action (C) */
 .ws-cta .sc-section__heading { font-size: clamp(2rem, 5.5vw, 4.4rem); line-height: 1.02; max-width: 900px; }
-.ws-cta .sc-section__heading::before {
-  content: "";
-  display: block;
-  width: 40px; height: 40px;
-  margin: 0 auto 20px;
-  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0Z' fill='%23F5C96B'/%3E%3C/svg%3E");
-}
 
 /* The Cocktail Menu: text left, photo right (mirrors How It Works) */
 .ws-menu { grid-template-columns: 6fr 1fr 5fr; }
@@ -139,3 +132,6 @@
 .ws-how2__steps h3 { font-family: var(--sc-body); font-weight: 700; font-size: .9rem; letter-spacing: .1em; text-transform: uppercase; color: #222; margin-bottom: 4px; }
 .sc-mid-cta-grid__text .ws-how2__steps p { font-size: 1rem; line-height: 1.6; color: #222; margin: 0; }
 @media (min-width: 769px) { .ws-how2 .sc-mid-cta-grid__text { padding-top: 40px; } }
+
+/* Closing call to action: no sparkle, intro on two balanced lines */
+.ws-cta .sc-section__sub { max-width: 860px !important; text-wrap: balance; }
