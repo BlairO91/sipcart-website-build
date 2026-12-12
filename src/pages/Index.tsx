@@ -45,7 +45,7 @@ import brandPhoto1 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp
 import brandPhoto2 from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
 import brandPhoto3 from "@/assets/Photos/lychee-martinis.webp";
 import brandPhoto4 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
-import brandPhoto5 from "@/assets/Photos/ecaterina-tanase-9Bth_LiiMoo-unsplash.webp";
+import brandPhoto5 from "@/assets/Photos/margarita-tray.webp";
 import brandPhoto6 from "@/assets/Photos/olivie-strauss-eUrGZhIeHao-unsplash.webp";
 import brandPhoto7 from "@/assets/Photos/alyona-yankovska-7EbGkOm8pWM-unsplash.webp";
 import brandPhoto8 from "@/assets/Photos/toa-heftiba-FpjYO4a-PP8-unsplash.webp";
@@ -66,7 +66,7 @@ import photo10 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash
 import photo11 from "@/assets/Photos/c-s-K1mPk3TBc5k-unsplash.webp";
 import photo12 from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
 import photo13 from "@/assets/Photos/alyona-yankovska-7EbGkOm8pWM-unsplash.webp";
-import photo14 from "@/assets/Photos/ecaterina-tanase-9Bth_LiiMoo-unsplash.webp";
+import photo14 from "@/assets/Photos/margarita-tray.webp";
 import photo15 from "@/assets/Photos/trinh-minh-th-9cPdsa-_7PI-unsplash.webp";
 import logoDior from "@/assets/logos/dior.webp";
 import logoHolt from "@/assets/logos/holt-renfrew.svg";
