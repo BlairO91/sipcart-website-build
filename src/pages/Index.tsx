@@ -708,18 +708,17 @@ const Index = () => {
           {[
             { name: "Extra Hour(s) of Service" },
             { name: "Michelada Station" },
-            { name: "Champagne & Cocktail Wall", note: "Champagne, margaritas, spritzes or your signature drink" },
+            { name: "Champagne & Cocktail Wall" },
             { name: "Shot Cart" },
             { name: "Event Staff & Cocktail Servers" },
             { name: "Espresso Martini Station" },
             { name: "Floral Styling" },
             { name: "Welcome Drink Service" },
             { name: "Champagne Tower" },
-            { name: "Custom Bar & Drink Branding", note: "Cart decals, personalized cups, edible drink toppers and branded ice" },
+            { name: "Custom Bar & Drink Branding" },
           ].map((addon) => (
             <div className="sc-addon" key={addon.name}>
               <p className="sc-addon__name">{addon.name}</p>
-              {addon.note && <p className="sc-addon__note">{addon.note}</p>}
             </div>
           ))}
         </div>
