@@ -1,92 +1,105 @@
 /* ── COCKTAIL WORKSHOPS page (/cocktail-workshops) ──
-   Reuses .byb-* header, form fields, chips and date picker from build-your-bar.css */
+   Direction C from the Dec 11 design canvas, on the homepage's conventions:
+   .sc-section spacing, centred uppercase black .sc-section__heading, 90rem content width,
+   cream/white alternating sections, white cards with --sc-radius, yellow .sc-btn--primary.
+   Form fields, chips and the date picker come from build-your-bar.css (.byb-*). */
 
-.ws .ws-wrap { max-width: 72rem; margin: 0 auto; }
-.ws .ws-band { padding: clamp(3rem, 7vw, 5.5rem) max(5vw, 16px); }
-.ws h2 { margin: 0 0 1rem; }
-.ws h3 { margin: 0 0 0.5rem; }
-.ws p { line-height: 1.7; color: #444; }
-.ws .ws-center { text-align: center; }
-.ws .ws-sub { color: #666; margin: 0 auto 2rem; max-width: 44rem; text-wrap: balance; }
-.ws .ws-sign { font-family: var(--sc-serif); font-size: 1.35rem; color: var(--sc-espresso); margin: 0; }
+.ws .sc-section { position: relative; }
+.ws .ws-white { background: var(--sc-white); }
+.ws .ws-pink { background: var(--sc-blush); }
+.ws .ws-pink .sc-section__heading { margin-bottom: 40px; }
+.ws p { line-height: 1.7; }
 
-/* Hero */
+/* shared content width, same as the homepage's section children */
+.ws .ws-includes, .ws .ws-themes, .ws .ws-split, .ws .ws-form { max-width: 90rem; margin-left: auto; margin-right: auto; }
+.ws .ws-card { background: var(--sc-white); border-radius: var(--sc-radius); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.sip-cart .ws-h3 { font-family: var(--sc-serif); font-weight: 400; font-size: clamp(1.3rem, 2.4vw, 1.6rem); text-transform: uppercase; letter-spacing: 0.04em; color: #222; margin: 0 0 16px; }
+
+/* ── Hero: full-bleed photo under the fixed nav ── */
 .ws-hero {
-  max-width: 72rem; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) max(5vw, 16px);
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+  position: relative; overflow: hidden; color: #FFFDF9;
+  margin-top: calc(clamp(3rem, 6vw, 5.5rem) + 20px);
+  min-height: min(86vh, 820px); display: flex; align-items: flex-end;
 }
-.ws-hero h1 { margin: 0 0 1rem; font-size: clamp(2.6rem, 6vw, 4.2rem) !important; line-height: 1.02; }
-.ws .ws-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 34rem; margin: 0; }
-.ws-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
-.ws .ws-price-chip { margin: 0; color: #666; }
-.ws-price-chip strong { color: var(--sc-espresso); font-size: 1.25rem; }
-.ws-hero__img { margin: 0; }
-.ws-hero__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); }
-
-/* About + price card */
-.ws-about { background: var(--sc-white); }
-.ws-about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
-.ws-price { background: #fdf3f1; border: 1px solid #f0d6d3; border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.25rem); }
-.ws .ws-price__from { margin: 0; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sc-olive); }
-.ws .ws-price__amount { margin: 0.2rem 0 1.25rem; font-weight: 700; font-size: clamp(2.2rem, 4vw, 2.8rem); color: var(--sc-espresso); line-height: 1; }
-.ws-price__amount span { font-size: 1rem; font-weight: 400; color: #666; }
-.ws-price h3 { font-size: 1.4rem !important; }
-.ws-list { list-style: none; margin: 0.5rem 0 1.25rem; padding: 0; display: grid; gap: 0.6rem; }
-.ws-list li { position: relative; padding-left: 1.6rem; line-height: 1.55; color: #222; }
-.ws-list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--sc-blush); box-shadow: inset 0 0 0 2px var(--sc-espresso); }
-.ws-fine { border-top: 1px solid #ecd2ce; padding-top: 1rem; }
-.ws .ws-fine p { margin: 0 0 0.4rem; font-size: 0.92rem; color: #555; }
-
-/* Themes */
-.ws-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-.ws-theme { background: var(--sc-white); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08); }
-.ws-theme img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.ws-theme h3 { font-size: 1.35rem !important; padding: 1.1rem 1.25rem 0; }
-.ws .ws-theme p { margin: 0; padding: 0 1.25rem 1.35rem; font-size: 0.95rem; }
-
-/* Menu */
-.ws-menu { background: #fbecea; }
-.ws-menu__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
-.ws-menu__img { margin: 0; }
-.ws-menu__img img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; }
-.ws-menu h3 { margin-top: 1.75rem; font-size: 1.4rem !important; }
-.ws-tags { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.ws-tags li { padding: 8px 16px; border-radius: 999px; background: var(--sc-white); border: 1px solid #ecd2ce; font-size: 0.92rem; color: #222; }
-
-/* How it works */
-.ws-steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); counter-reset: none; }
-.ws-steps li { text-align: center; }
-.ws-steps__n {
-  display: inline-grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; margin-bottom: 1rem;
-  background: var(--sc-espresso); color: #fff; font-weight: 700; font-size: 1.2rem;
+.ws-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.ws-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.7) 100%); }
+.ws-hero__inner { position: relative; width: 100%; max-width: 90rem; margin: 0 auto; padding: clamp(40px, 8vw, 88px) 4%; box-sizing: border-box; }
+.ws .ws-hero__eyebrow {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
+  font-family: var(--sc-body); font-size: 0.85rem; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFDF9;
 }
-.ws-steps h3 { font-size: 1.3rem !important; }
-.ws .ws-steps p { margin: 0; font-size: 0.95rem; }
+.sip-cart .ws-hero__title {
+  margin: 0; font-family: var(--sc-serif); font-weight: 400; color: #FFFDF9;
+  font-size: clamp(3rem, 10vw, 8.5rem); line-height: 0.92; letter-spacing: 0.01em; text-wrap: balance;
+}
+.ws-hero__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; margin-top: 28px; }
+.ws .ws-hero__lead { margin: 0; max-width: 34rem; font-size: 1.1rem; color: #FFFDF9; }
+.ws-hero__cta { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
+.ws .ws-hero__price { margin: 0; color: #FFFDF9; font-size: 1rem; }
+.ws-hero__price strong { font-family: var(--sc-serif); font-weight: 400; font-size: 2.2rem; color: var(--sc-gold); }
 
-/* Inquiry */
-.ws-inquire { background: var(--sc-white); }
-.ws-inquire__card { max-width: 56rem !important; }
-.ws-inquire h2 { text-align: center; }
-.ws-inquire .ws-sub { text-align: center; }
-.ws-submit { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; }
+/* ── About: price + what's included ── */
+.ws-includes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+.ws-includes__price {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 40px 24px; background: var(--sc-blush); border-radius: var(--sc-radius) 0 0 var(--sc-radius);
+}
+.ws .ws-includes__from, .ws .ws-includes__per { margin: 0; font-size: 0.95rem; color: #222; }
+.ws .ws-includes__amount { margin: 4px 0; font-family: var(--sc-serif); font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1; color: #222; }
+.ws-includes__body { padding: clamp(28px, 4vw, 48px); }
+.ws-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
+.ws-list li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; color: #222; }
+.ws-list li svg { margin-top: 5px; }
+.ws .ws-fine { margin: 0; padding-top: 18px; border-top: 1px solid rgba(0, 0, 0, 0.1); font-size: 0.95rem; color: #555; }
+
+/* ── Themes: photo tiles with the name over the picture ── */
+.ws-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ws-theme { position: relative; aspect-ratio: 4 / 5; border-radius: var(--sc-radius); overflow: hidden; }
+.ws-theme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.ws-theme:hover img { transform: scale(1.03); }
+.ws-theme__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.78)); }
+.ws-theme__text { position: absolute; left: 22px; right: 22px; bottom: 20px; color: #FFFDF9; }
+.sip-cart .ws-theme__text h3 { margin: 0 0 4px; font-family: var(--sc-serif); font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.7rem); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1; color: #FFFDF9; }
+.ws .ws-theme__text p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #FFFDF9; }
+
+/* ── Photo + text splits (menu, how it works) ── */
+.ws-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.ws-split__img { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; border-radius: var(--sc-radius); }
+.ws .ws-split__body p { margin: 0 0 28px; font-size: 1.1rem; color: #222; max-width: 36rem; }
+.ws-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ws-tags li { padding: 10px 18px; border-radius: 999px; background: var(--sc-white); border: 1px solid rgba(0, 0, 0, 0.12); font-size: 0.95rem; color: #222; }
+
+.ws-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.ws-steps li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ws-steps__n { font-family: var(--sc-serif); font-size: 3rem; line-height: 1; color: #222; }
+.sip-cart .ws-steps h3 { margin: 4px 0 4px; font-family: var(--sc-body); font-weight: 600; font-size: 1.1rem; letter-spacing: 0.06em; text-transform: uppercase; color: #222; }
+.ws .ws-steps p { margin: 0; color: #222; }
+
+/* ── Inquiry (last section: room for the footer logo, same as the homepage's .sc-quote) ── */
+.ws #inquire { padding-bottom: 164px; }
+.ws-form { max-width: 56rem !important; padding: clamp(24px, 4vw, 48px); }
+.ws-submit { display: flex; justify-content: center; margin-top: 8px; }
 .ws-submit .sc-btn:disabled { opacity: 0.55; cursor: default; }
-.ws-sent { text-align: center; }
-.ws-sent .ws-sign { margin: 1rem 0 1.75rem; }
+.ws-sent { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 
 @media (max-width: 900px) {
   .ws-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ws-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .ws-includes { grid-template-columns: minmax(0, 1fr); }
+  .ws-includes__price { border-radius: var(--sc-radius) var(--sc-radius) 0 0; padding: 28px 24px; }
+}
+@media (max-width: 768px) {
+  .ws #inquire { padding-bottom: 6rem; }
 }
 @media (max-width: 760px) {
-  .ws-hero, .ws-about__grid, .ws-menu__grid { grid-template-columns: minmax(0, 1fr); }
-  .ws-hero__img img { aspect-ratio: 4 / 3; }
-  .ws-menu__img img { aspect-ratio: 4 / 3; }
+  .ws-split { grid-template-columns: minmax(0, 1fr); }
+  .ws-split__img { aspect-ratio: 4 / 3; }
+  .ws-list { grid-template-columns: minmax(0, 1fr); }
+  .ws-hero { min-height: 78vh; }
 }
-@media (max-width: 560px) {
-  .ws-themes, .ws-steps { grid-template-columns: minmax(0, 1fr); }
-  .ws-submit { justify-content: center; text-align: center; }
+@media (max-width: 520px) {
+  .ws-themes { grid-template-columns: minmax(0, 1fr); }
+  .ws-theme { aspect-ratio: 4 / 3; }
 }
-
-/* Paragraph rhythm (sip-cart.css resets all margins to 0) */
-.ws .ws-about p + p, .ws .ws-menu p + p { margin-top: 0.9rem; }
-.ws .ws-about h2 + p, .ws .ws-menu h2 + p { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ws-theme img { transition: none; }
+}

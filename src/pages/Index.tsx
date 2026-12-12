@@ -531,6 +531,15 @@ const Index = () => {
     }
   };
 
+  // Arriving from another page via a link like "/#faq": scroll to that section once it has rendered
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => scrollTo(id), 500);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="sip-cart">
       {/* ── NAVBAR ── */}

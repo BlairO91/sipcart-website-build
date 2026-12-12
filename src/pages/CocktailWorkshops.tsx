@@ -3,8 +3,8 @@ import emailjs from "@emailjs/browser";
 import "../styles/sip-cart.css";
 import "../styles/build-your-bar.css";
 import "../styles/workshops.css";
-import logo from "@/assets/logo.png";
 import BrandedDatePicker from "@/components/BrandedDatePicker";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import heroImg from "@/assets/workshops/hero.webp";
 import girlsNightImg from "@/assets/workshops/girls-night.webp";
 import birthdayImg from "@/assets/workshops/birthday.webp";
@@ -13,8 +13,11 @@ import bridalImg from "@/assets/workshops/bridal.webp";
 import corporateImg from "@/assets/workshops/corporate.webp";
 import seasonalImg from "@/assets/workshops/seasonal.webp";
 import menuImg from "@/assets/workshops/menu.webp";
+import howImg from "@/assets/gallery-10.webp";
 
 // Copy: Fern's "TSC: Cocktail Workshops" doc (Dec 10, 2026).
+// Design: direction C ("after dark" hero, light sections) from the Dec 11 design canvas,
+// following the live homepage's conventions (centred uppercase black headings, sc-section spacing).
 // Photos are placeholders from the existing site until Fern's workshop photos are added.
 export const WORKSHOP = {
   fromPrice: 80, // per person, alcohol not included
@@ -22,12 +25,12 @@ export const WORKSHOP = {
 };
 
 const INCLUDES = [
-  "A hands-on cocktail-making experience.",
-  "Three signature cocktails selected from our workshop menu.",
-  "Step-by-step guidance from a professional bartender.",
-  "All cocktail ingredients, mixers, garnishes and bar tools.",
-  "A customized experience tailored to your event theme.",
-  "A fun, interactive atmosphere with plenty of opportunities to sip, socialize and take photos!",
+  "A hands-on cocktail-making experience",
+  "Three signature cocktails selected from our workshop menu",
+  "Step-by-step guidance from a professional bartender",
+  "All cocktail ingredients, mixers, garnishes and bar tools",
+  "A customized experience tailored to your event theme",
+  "A fun, interactive atmosphere with plenty of opportunities to sip, socialize and take photos",
 ];
 
 const THEMES = [
@@ -36,7 +39,7 @@ const THEMES = [
   { name: "Bachelorette Parties", desc: "The perfect pre-wedding activity for the bride and her favourite people.", img: bacheloretteImg },
   { name: "Bridal Showers", desc: "An elevated and interactive addition to your bridal celebration.", img: bridalImg },
   { name: "Corporate Events", desc: "A creative team-building experience that brings colleagues together.", img: corporateImg },
-  { name: "Seasonal & Holiday Workshops", desc: "Special themed menus inspired by the season, holidays and celebrations.", img: seasonalImg },
+  { name: "Seasonal & Holiday", desc: "Special themed menus inspired by the season, holidays and celebrations.", img: seasonalImg },
 ];
 
 const STEPS = [
@@ -47,8 +50,13 @@ const STEPS = [
 ];
 
 const ADD_ONS = ["Personalized cocktail menus", "Branded glassware", "Themed décor", "Mocktail workshops"];
-
 const OCCASIONS = ["Girls' Night In", "Birthday", "Bachelorette", "Bridal Shower", "Corporate Event", "Seasonal or Holiday", "Other"];
+
+const Sparkle = ({ size = 16, color = "#F5C96B" }: { size?: number; color?: string }) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 40 40" style={{ flex: "none" }}>
+    <path d="M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0Z" fill={color} />
+  </svg>
+);
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 
@@ -74,7 +82,12 @@ const CocktailWorkshops = () => {
   };
   const err = (ok: boolean, msg: string) => (showErrors && !ok ? <p className="byb-error">{msg}</p> : null);
 
-  const scrollToInquiry = () => document.getElementById("inquire")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToInquiry = () => {
+    const el = document.getElementById("inquire");
+    if (!el) return;
+    const navH = document.querySelector(".sc-nav")?.getBoundingClientRect().height || 80;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navH, behavior: "smooth" });
+  };
 
   const submit = async () => {
     if (!Object.values(valid).every(Boolean)) {
@@ -128,101 +141,99 @@ const CocktailWorkshops = () => {
 
   return (
     <div className="sip-cart byb ws">
-      <header className="byb-top">
-        <a href="/" className="byb-top__logo" aria-label="The Sip Cart home">
-          <img src={logo} alt="The Sip Cart" />
-        </a>
-        <a href="/" className="byb-top__back">
-          ← Back to site
-        </a>
-      </header>
+      <SiteHeader />
 
-      {/* Hero */}
+      {/* Hero: full-bleed photo, light type */}
       <section className="ws-hero">
-        <div className="ws-hero__text">
-          <p className="byb-eyebrow">Cocktail Workshops &amp; Experiences</p>
-          <h1>Shake, stir and sip!</h1>
-          <p className="ws-lead">
-            The Sip Cart's Cocktail Workshops are designed to bring people together through a fun, interactive and elevated cocktail-making experience.
+        <img src={heroImg} alt="Friends celebrating with drinks" className="ws-hero__img" />
+        <div className="ws-hero__shade" aria-hidden="true" />
+        <div className="ws-hero__inner">
+          <p className="ws-hero__eyebrow">
+            <Sparkle size={16} color="#FFE2A1" />
+            Cocktail Workshops
           </p>
-          <div className="ws-hero__cta">
-            <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
-              Book a workshop
-            </button>
-            <p className="ws-price-chip">
-              Starting at <strong>${WORKSHOP.fromPrice}</strong> per person
+          <h1 className="ws-hero__title">
+            Shake, stir
+            <br />
+            and sip!
+          </h1>
+          <div className="ws-hero__row">
+            <p className="ws-hero__lead">
+              The Sip Cart's Cocktail Workshops are designed to bring people together through a fun, interactive and elevated cocktail-making experience.
             </p>
-          </div>
-        </div>
-        <figure className="ws-hero__img">
-          <img src={heroImg} alt="Guests enjoying cocktails at a Sip Cart celebration" />
-        </figure>
-      </section>
-
-      {/* About + what's included */}
-      <section className="ws-band ws-about">
-        <div className="ws-wrap ws-about__grid">
-          <div>
-            <h2>About the experience</h2>
-            <p>
-              Perfect for girls' nights, birthday celebrations, bachelorette parties, bridal showers, corporate events and private gatherings, our workshops give guests the
-              opportunity to step behind the bar and learn how to make their own cocktails in a relaxed, social setting.
-            </p>
-            <p>Whether you're celebrating a special occasion or simply looking for a unique night out, we'll bring the bar experience directly to you!</p>
-          </div>
-          <div className="ws-price">
-            <p className="ws-price__from">Starting at</p>
-            <p className="ws-price__amount">
-              ${WORKSHOP.fromPrice}
-              <span> per person</span>
-            </p>
-            <h3>Each guest enjoys</h3>
-            <ul className="ws-list">
-              {INCLUDES.map((i) => (
-                <li key={i}>{i}</li>
-              ))}
-            </ul>
-            <div className="ws-fine">
-              <p>
-                <strong>Alcohol is not included.</strong> Workshops are dry-hire: you supply the alcohol and we'll send you a detailed shopping list.
+            <div className="ws-hero__cta">
+              <p className="ws-hero__price">
+                Starting at <strong>${WORKSHOP.fromPrice}</strong> per person
               </p>
-              <p>Minimum {WORKSHOP.minGuests} guests. Additional travel fees may apply depending on location.</p>
+              <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
+                Book a Workshop
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Themes */}
-      <section className="ws-band">
-        <div className="ws-wrap">
-          <h2 className="ws-center">Workshop themes &amp; occasions</h2>
-          <p className="ws-sub ws-center">Workshops can be customized for different celebrations and themes, including:</p>
-          <div className="ws-themes">
-            {THEMES.map((t) => (
-              <article className="ws-theme" key={t.name}>
-                <img src={t.img} alt="" loading="lazy" />
-                <h3>{t.name}</h3>
-                <p>{t.desc}</p>
-              </article>
-            ))}
+      {/* About + what's included */}
+      <section className="sc-section">
+        <h2 className="sc-section__heading sc-heading--in">About the Experience</h2>
+        <p className="sc-section__sub">
+          Perfect for girls' nights, birthday celebrations, bachelorette parties, bridal showers, corporate events and private gatherings, our workshops give guests the opportunity to
+          step behind the bar and learn how to make their own cocktails in a relaxed, social setting.
+        </p>
+        <div className="ws-card ws-includes">
+          <div className="ws-includes__price">
+            <p className="ws-includes__from">Starting at</p>
+            <p className="ws-includes__amount">${WORKSHOP.fromPrice}</p>
+            <p className="ws-includes__per">per person</p>
+          </div>
+          <div className="ws-includes__body">
+            <h3 className="ws-h3">Each guest enjoys</h3>
+            <ul className="ws-list">
+              {INCLUDES.map((i) => (
+                <li key={i}>
+                  <Sparkle size={14} />
+                  <span>{i}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="ws-fine">
+              <strong>Alcohol is not included.</strong> Workshops are dry-hire: you supply the alcohol and we'll send you a detailed shopping list. Minimum {WORKSHOP.minGuests} guests.
+              Additional travel fees may apply depending on location.
+            </p>
           </div>
         </div>
       </section>
 
+      {/* Themes */}
+      <section className="sc-section ws-white">
+        <h2 className="sc-section__heading sc-heading--in">Workshop Themes &amp; Occasions</h2>
+        <p className="sc-section__sub">Workshops can be customized for different celebrations and themes, including:</p>
+        <div className="ws-themes">
+          {THEMES.map((t) => (
+            <article className="ws-theme" key={t.name}>
+              <img src={t.img} alt="" loading="lazy" />
+              <div className="ws-theme__shade" aria-hidden="true" />
+              <div className="ws-theme__text">
+                <h3>{t.name}</h3>
+                <p>{t.desc}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Menu */}
-      <section className="ws-band ws-menu">
-        <div className="ws-wrap ws-menu__grid">
-          <figure className="ws-menu__img">
-            <img src={menuImg} alt="Two passionfruit cocktails with sugared rims" loading="lazy" />
-          </figure>
-          <div>
-            <h2>The cocktail menu</h2>
-            <p>Guests will have the opportunity to choose three cocktails from our curated workshop menu.</p>
+      <section className="sc-section">
+        <h2 className="sc-section__heading sc-heading--in">The Cocktail Menu</h2>
+        <p className="sc-section__sub">Guests will have the opportunity to choose three cocktails from our curated workshop menu.</p>
+        <div className="ws-split">
+          <img src={menuImg} alt="Two passionfruit cocktails with sugared rims" className="ws-split__img" loading="lazy" />
+          <div className="ws-split__body">
             <p>
-              The menu can feature a variety of classics, contemporary favourites and seasonal signature creations. Menus can also be tailored to suit the theme, preferences and
-              overall vibe of each event.
+              The menu can feature a variety of classics, contemporary favourites and seasonal signature creations. Menus can also be tailored to suit the theme, preferences and overall
+              vibe of each event.
             </p>
-            <h3>Optional add-ons</h3>
+            <h3 className="ws-h3">Optional add-ons</h3>
             <ul className="ws-tags">
               {ADD_ONS.map((a) => (
                 <li key={a}>{a}</li>
@@ -233,15 +244,18 @@ const CocktailWorkshops = () => {
       </section>
 
       {/* How it works */}
-      <section className="ws-band">
-        <div className="ws-wrap">
-          <h2 className="ws-center">How it works</h2>
+      <section className="sc-section ws-pink">
+        <h2 className="sc-section__heading sc-heading--in">How It Works</h2>
+        <div className="ws-split ws-split--how">
+          <img src={howImg} alt="Cocktails on The Sip Cart" className="ws-split__img" loading="lazy" />
           <ol className="ws-steps">
             {STEPS.map((s, i) => (
               <li key={s.name}>
                 <span className="ws-steps__n">{i + 1}</span>
-                <h3>{s.name}</h3>
-                <p>{s.desc}</p>
+                <div>
+                  <h3>{s.name}</h3>
+                  <p>{s.desc}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -249,24 +263,25 @@ const CocktailWorkshops = () => {
       </section>
 
       {/* Inquiry */}
-      <section className="ws-band ws-inquire" id="inquire">
-        <div className="ws-wrap ws-inquire__card">
-          {sent ? (
-            <div className="ws-sent">
-              <h2>Thank you, {f.name.trim().split(" ")[0]}!</h2>
-              <p>Your workshop inquiry is on its way to Fern. She'll be in touch within 24–48 hours to help create a customized experience for your group.</p>
-              <p className="ws-sign">Let's make something worth celebrating!</p>
-              <a className="sc-btn sc-btn--primary" href="/">
-                Back to The Sip Cart
-              </a>
-            </div>
-          ) : (
-            <>
-              <h2>Booking inquiries</h2>
-              <p className="ws-sub">
-                Interested in hosting a cocktail workshop? Tell us your preferred date, location, number of guests and occasion. We'll help create a customized experience for your
-                group.
-              </p>
+      <section className="sc-section ws-white" id="inquire">
+        {sent ? (
+          <div className="ws-card ws-form ws-sent">
+            <Sparkle size={32} />
+            <h2 className="sc-section__heading sc-heading--in">Thank you, {f.name.trim().split(" ")[0]}!</h2>
+            <p className="sc-section__sub">
+              Your workshop inquiry is on its way to Fern. She'll be in touch within 24–48 hours to help create a customized experience for your group.
+            </p>
+            <a className="sc-btn sc-btn--primary" href="/">
+              Back to The Sip Cart
+            </a>
+          </div>
+        ) : (
+          <>
+            <h2 className="sc-section__heading sc-heading--in">Let's Make Something Worth Celebrating</h2>
+            <p className="sc-section__sub">
+              Interested in hosting a cocktail workshop? Tell us your preferred date, location, number of guests and occasion. We'll help create a customized experience for your group.
+            </p>
+            <div className="ws-card ws-form">
               <fieldset className="byb-field">
                 <legend>What's the occasion?</legend>
                 <div className="byb-chips">
@@ -316,19 +331,20 @@ const CocktailWorkshops = () => {
               </label>
               {sendError && (
                 <p className="byb-error">
-                  Sorry, something went wrong. Please try again, or email <a href="mailto:sipnslushto@gmail.com">sipnslushto@gmail.com</a>.
+                  That didn't send. Please try again, or email <a href="mailto:sipnslushto@gmail.com">sipnslushto@gmail.com</a>.
                 </p>
               )}
               <div className="ws-submit">
                 <button type="button" className="sc-btn sc-btn--primary" onClick={submit} disabled={sending}>
-                  {sending ? "Sending…" : "Send my inquiry"}
+                  {sending ? "Sending…" : "Send My Inquiry"}
                 </button>
-                <p className="ws-sign">Let's make something worth celebrating!</p>
               </div>
-            </>
-          )}
-        </div>
+            </div>
+          </>
+        )}
       </section>
+
+      <SiteFooter />
     </div>
   );
 };
