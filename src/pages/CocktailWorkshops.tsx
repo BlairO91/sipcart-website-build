@@ -6,7 +6,8 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import menuImg from "@/assets/workshops/menu.webp";
 import smallImg from "@/assets/gallery-3.webp";
 import howImg from "@/assets/gallery-10.webp";
-import { ABOUT, INCLUDES, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
+import menuPhoto from "@/assets/Photos/olivie-strauss-tZOpC47nebM-unsplash.webp";
+import { ABOUT, ADD_ONS, INCLUDES, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
 
 // Combined design (Dec 11): hero from mockup A (no sparkles, no rule, black heading),
 // About from mockup C's list layout, occasions from mockup B's round-photo grid,
@@ -85,6 +86,24 @@ const CocktailWorkshops = () => {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* The Cocktail Menu */}
+      <section className="sc-section wv-white">
+        <div className="ws-how ws-menu">
+          <div>
+            <h2 className="ws-h2">The Cocktail Menu</h2>
+            <p className="ws-menu__text">Guests will have the opportunity to choose three cocktails from our curated workshop menu.</p>
+            <p className="ws-menu__text">{MENU_TEXT}</p>
+            <h3 className="wv-h3">Optional add-ons</h3>
+            <ul className="wv-pills wv-pills--left">
+              {ADD_ONS.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+          <img src={menuPhoto} alt="A cocktail garnished with lime and edible flowers" loading="lazy" />
         </div>
       </section>
 

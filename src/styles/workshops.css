@@ -87,3 +87,10 @@
   margin: 0 auto 20px;
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0Z' fill='%23F5C96B'/%3E%3C/svg%3E");
 }
+
+/* The Cocktail Menu: text left, photo right (mirrors How It Works) */
+.ws-menu { grid-template-columns: 6fr 1fr 5fr; }
+.ws-menu > div { grid-column: 1; grid-row: 1; }
+.ws-menu img { grid-column: 3; grid-row: 1; }
+.ws-menu__text { font-size: 1.1rem; line-height: 1.8; color: #222; margin-bottom: 14px; }
+@media (max-width: 860px) { .ws-menu > div, .ws-menu img { grid-column: 1; grid-row: auto; } }
