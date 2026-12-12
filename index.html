@@ -54,6 +54,18 @@
       <textarea name="breakdown"></textarea>
       <textarea name="notes"></textarea>
     </form>
+    <!-- Hidden form so Netlify registers "workshop-inquiry" at build time; /cocktail-workshops posts to it via fetch -->
+    <form name="workshop-inquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="eventDate" />
+      <input type="text" name="location" />
+      <input type="text" name="guests" />
+      <input type="text" name="occasion" />
+      <textarea name="notes"></textarea>
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

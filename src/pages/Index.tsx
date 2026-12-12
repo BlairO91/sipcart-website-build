@@ -24,6 +24,7 @@ import corporateImg from "@/assets/corporate.webp";
 import birthdayImg from "@/assets/birthday.webp";
 import bridalImg from "@/assets/bridal.webp";
 import girlsnightImg from "@/assets/girlsnight.webp";
+import workshopFeatureImg from "@/assets/workshops/girls-night.webp";
 import gallery1 from "@/assets/gallery-1.webp";
 import gallery2 from "@/assets/gallery-2.webp";
 import gallery3 from "@/assets/gallery-3.webp";
@@ -539,6 +540,7 @@ const Index = () => {
           <div className="sc-nav__links">
             <button onClick={() => scrollTo("services")}>Services</button>
             <button onClick={() => scrollTo("packages")}>Packages</button>
+            <a href="/cocktail-workshops">Workshops</a>
             <button onClick={() => scrollTo("testimonials")}>Testimonials</button>
             <button onClick={() => scrollTo("bartender")}>Meet Your Bartender</button>
             <button onClick={() => scrollTo("faq")}>FAQ</button>
@@ -556,6 +558,7 @@ const Index = () => {
         <div className="sc-mobile-menu__links">
           <button onClick={() => { scrollTo("services"); setMenuOpen(false); }}>Services</button>
           <button onClick={() => { scrollTo("packages"); setMenuOpen(false); }}>Packages</button>
+          <a href="/cocktail-workshops">Workshops</a>
           <button onClick={() => { scrollTo("testimonials"); setMenuOpen(false); }}>Testimonials</button>
           <button onClick={() => { scrollTo("bartender"); setMenuOpen(false); }}>Meet Your Bartender</button>
           <button onClick={() => { scrollTo("faq"); setMenuOpen(false); }}>FAQ</button>
@@ -650,6 +653,15 @@ const Index = () => {
             </div></div>
           ))}
         </div>
+        <a className="sc-workshop-feature sc-reveal" href="/cocktail-workshops">
+          <img src={workshopFeatureImg} alt="" loading="lazy" />
+          <div className="sc-workshop-feature__body">
+            <p className="sc-workshop-feature__eyebrow">New · Cocktail Workshops</p>
+            <h3>Shake, stir and sip!</h3>
+            <p>A hands-on cocktail-making experience for girls' nights, birthdays, bachelorettes, showers and team building. Starting at $80 per person.</p>
+            <span className="sc-btn sc-btn--dark">Explore workshops</span>
+          </div>
+        </a>
       </section>
 
       {/* ── REVIEW SNIPPET ── */}
@@ -902,6 +914,7 @@ const Index = () => {
           <div className="sc-footer__links">
             <button onClick={() => scrollTo("services")}>Services</button>
             <button onClick={() => scrollTo("packages")}>Packages</button>
+            <a href="/cocktail-workshops">Workshops</a>
             <button onClick={() => scrollTo("testimonials")}>Testimonials</button>
             <button onClick={() => scrollTo("bartender")}>Meet Your Bartender</button>
             <button onClick={() => scrollTo("faq")}>FAQ</button>
