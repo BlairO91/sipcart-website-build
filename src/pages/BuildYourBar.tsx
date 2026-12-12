@@ -285,7 +285,7 @@ const BuildYourBar = () => {
             A copy is on its way to Fern. She'll review your details and get back to you within 24–48 hours to confirm availability and your final quote.
           </p>
           <p className="byb-disclaimer">{DISCLAIMER}</p>
-          <a className="sc-btn sc-btn--dark" href="/">
+          <a className="sc-btn sc-btn--primary" href="/">
             Back to The Sip Cart
           </a>
         </main>
@@ -560,7 +560,7 @@ const BuildYourBar = () => {
                       <span>Anything else we should know?</span>
                       <textarea rows={6} placeholder="Theme, colours, favourite drinks, timing…" value={d.notes} onChange={(e) => set("notes", e.target.value)} />
                     </label>
-                    <button type="button" className="sc-btn sc-btn--dark byb-contact__submit" onClick={submit} disabled={submitting}>
+                    <button type="button" className="sc-btn sc-btn--primary byb-contact__submit" onClick={submit} disabled={submitting}>
                       {submitting ? "One moment…" : "See my estimate"}
                     </button>
                   </div>
@@ -581,7 +581,7 @@ const BuildYourBar = () => {
                 </button>
               )}
               {step < LAST ? (
-                <button type="button" className="sc-btn sc-btn--dark" onClick={next}>
+                <button type="button" className="sc-btn sc-btn--primary" onClick={next}>
                   Next: {STEPS[step + 1]}
                 </button>
               ) : null}

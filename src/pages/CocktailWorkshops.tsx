@@ -146,7 +146,7 @@ const CocktailWorkshops = () => {
             The Sip Cart's Cocktail Workshops are designed to bring people together through a fun, interactive and elevated cocktail-making experience.
           </p>
           <div className="ws-hero__cta">
-            <button type="button" className="sc-btn sc-btn--dark" onClick={scrollToInquiry}>
+            <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
               Book a workshop
             </button>
             <p className="ws-price-chip">
@@ -256,7 +256,7 @@ const CocktailWorkshops = () => {
               <h2>Thank you, {f.name.trim().split(" ")[0]}!</h2>
               <p>Your workshop inquiry is on its way to Fern. She'll be in touch within 24–48 hours to help create a customized experience for your group.</p>
               <p className="ws-sign">Let's make something worth celebrating!</p>
-              <a className="sc-btn sc-btn--dark" href="/">
+              <a className="sc-btn sc-btn--primary" href="/">
                 Back to The Sip Cart
               </a>
             </div>
@@ -320,7 +320,7 @@ const CocktailWorkshops = () => {
                 </p>
               )}
               <div className="ws-submit">
-                <button type="button" className="sc-btn sc-btn--dark" onClick={submit} disabled={sending}>
+                <button type="button" className="sc-btn sc-btn--primary" onClick={submit} disabled={sending}>
                   {sending ? "Sending…" : "Send my inquiry"}
                 </button>
                 <p className="ws-sign">Let's make something worth celebrating!</p>

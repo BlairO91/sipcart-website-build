@@ -659,7 +659,7 @@ const Index = () => {
             <p className="sc-workshop-feature__eyebrow">New · Cocktail Workshops</p>
             <h3>Shake, stir and sip!</h3>
             <p>A hands-on cocktail-making experience for girls' nights, birthdays, bachelorettes, showers and team building. Starting at $80 per person.</p>
-            <span className="sc-btn sc-btn--dark">Explore workshops</span>
+            <span className="sc-btn sc-btn--primary">Explore workshops</span>
           </div>
         </a>
       </section>
@@ -716,7 +716,7 @@ const Index = () => {
         </div>
         <div className="sc-packages__builder sc-reveal">
           <p>Want to see pricing right away? Build your own bar and get an instant estimate.</p>
-          <a className="sc-btn sc-btn--dark" href="/build-your-bar">Build Your Bar Experience</a>
+          <a className="sc-btn sc-btn--primary" href="/build-your-bar">Build Your Bar Experience</a>
         </div>
 
         <h4 className="sc-addons__sub sc-reveal">Customize your event with an add-on</h4>
