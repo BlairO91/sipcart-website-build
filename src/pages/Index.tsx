@@ -14,7 +14,7 @@ import heroSlide1 from "@/assets/Photos/ferals-studio-8l45X115t9E-unsplash.webp"
 import heroSlide2 from "@/assets/Photos/IMG_1366.webp";
 import heroSlide3 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
 import heroSlide4 from "@/assets/Photos/pinar-kucuk-_qf7KGWyAes-unsplash.webp";
-import fernandaImg from "@/assets/fernanda.webp";
+import fernandaImg from "@/assets/Photos/fernanda-cocktails.webp";
 import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.webp";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import footerTitle from "@/assets/Photos/Title (1920 x 400 px) (1920 x 250 px).webp";
@@ -784,7 +784,7 @@ const Index = () => {
       <section className="sc-section sc-about" id="bartender">
         <div className="sc-about__grid">
           <div className="sc-about__photo">
-            <img src={fernandaImg} alt="Fernanda, founder of The Sip Cart" />
+            <img src={fernandaImg} alt="Fernanda, founder of The Sip Cart, with a tray of cocktails" />
           </div>
           <div className="sc-about__content">
             <div className="sc-about__heading-row sc-reveal">
