@@ -138,3 +138,4 @@
 .ws-hero__big { object-position: 50% 62%; }
 .ws-hero__title span { display: block; text-wrap: balance; }
 .ws-hero__title-pink { color: var(--sc-blush); }
+.ws-hero__lead { max-width: 42rem; text-wrap: balance; }
