@@ -46,7 +46,7 @@ import brandPhoto2 from "@/assets/Photos/dior-activation.webp";
 import brandPhoto3 from "@/assets/Photos/lychee-martinis.webp";
 import brandPhoto4 from "@/assets/Photos/jacqueline-a-hernandez-MRHG1DvP46I-unsplash.webp";
 import brandPhoto5 from "@/assets/Photos/margarita-tray.webp";
-import brandPhoto6 from "@/assets/Photos/cocktail-flight-daisies.webp";
+import brandPhoto6 from "@/assets/Photos/joie-de-vivre-pink-gin.webp";
 import brandPhoto7 from "@/assets/Photos/alyona-yankovska-7EbGkOm8pWM-unsplash.webp";
 import brandPhoto8 from "@/assets/Photos/toa-heftiba-FpjYO4a-PP8-unsplash.webp";
 import gallery7 from "@/assets/gallery-7.webp";
@@ -838,7 +838,7 @@ const Index = () => {
               <div className="sc-brand-col sc-brand-col--right" data-start="28">
                 <div className="sc-brand-photo"><img src={brandPhoto2} alt="Cocktail" /></div>
                 <div className="sc-brand-photo"><img src={brandPhoto4} alt="Drinks" /></div>
-                <div className="sc-brand-photo"><img src={brandPhoto6} alt="Event" /></div>
+                <div className="sc-brand-photo"><img src={brandPhoto6} alt="Joie de Vivre pink gin cocktails with roses" /></div>
               </div>
             </div>
           </div>
