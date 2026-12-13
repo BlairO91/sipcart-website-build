@@ -161,12 +161,17 @@
   .ws .ws-hero .ws-hero__small { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0; display: block; }
 }
 
-/* Phones: every section heading centred, like the other sections; longer body text stays left-aligned */
+/* Phones: hero centred; every other section heading and intro left-aligned.
+   Content inside cards, tiles and the form keeps its own alignment. */
 @media (max-width: 860px) {
-  .ws-menu .ws-h2 { text-align: center; }
-  .ws-menu .wv-h3 { text-align: center; }
-}
-@media (max-width: 768px) {
-  .ws-how2 .sc-mid-cta-grid__text h2 { text-align: center; }
-  .ws-how2 .sc-mid-cta-grid__text > .sc-btn { display: table; margin: 0 auto; }
+  .ws .ws-hero__text { text-align: center; }
+  .ws .ws-hero__lead { margin-left: auto; margin-right: auto; }
+  .ws .ws-hero__cta { justify-content: center; }
+  .ws .sc-section > .sc-section__heading,
+  .ws .sc-section > .sc-section__sub,
+  .ws .wsa3__fine,
+  .ws .ws-menu .ws-h2,
+  .ws .ws-menu .wv-h3 { text-align: left; }
+  .ws .sc-section > .sc-section__sub { margin-left: 0; margin-right: 0; }
+  .ws .ws-menu .wv-pills { justify-content: flex-start; }
 }
