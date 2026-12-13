@@ -724,8 +724,11 @@ const Index = () => {
           </div>
         </div>
         <div className="sc-packages__builder sc-reveal">
-          <p>Want to see pricing right away? Build your own bar and get an instant estimate.</p>
-          <a className="sc-btn sc-btn--primary" href="/build-your-bar">Build Your Bar Experience</a>
+          <div>
+            <h3 className="sc-packages__builder-title">Build Your Bar Experience</h3>
+            <p>Want to see pricing right away? Build your own bar and get an instant estimate.</p>
+          </div>
+          <a className="sc-btn sc-btn--primary" href="/build-your-bar">Get My Estimate</a>
         </div>
 
         <h4 className="sc-addons__sub sc-reveal">Customize your event with an add-on</h4>
