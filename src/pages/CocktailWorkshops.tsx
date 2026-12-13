@@ -15,7 +15,7 @@ import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import smallImg from "@/assets/Photos/margarita-tray.webp";
 import howImg from "@/assets/Photos/workshop-table-setup.webp";
-import menuPhoto from "@/assets/Photos/cocktail-flight-daisies.webp";
+import menuPhoto from "@/assets/Photos/lights-camera-cocktails.webp";
 import { ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
 
 // Combined design (Dec 11): hero from mockup A (no sparkles, no rule, black heading),
@@ -126,7 +126,7 @@ const CocktailWorkshops = () => {
             <h2 className="ws-h2">The Cocktail Menu</h2>
             <p className="ws-menu__text">{MENU_TEXT}</p>
           </div>
-          <img src={menuPhoto} alt="Four signature cocktails garnished with citrus, berries, mint and daisies" loading="lazy" />
+          <img src={menuPhoto} alt="Signature margaritas and mojitos beside a custom cocktail menu sign and champagne on ice" loading="lazy" />
         </div>
       </section>
 
