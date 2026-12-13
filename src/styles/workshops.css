@@ -151,3 +151,12 @@
   .ws-menu { align-items: center; }
   .ws-menu img { aspect-ratio: auto; height: 0; min-height: max(100%, 380px); }
 }
+
+/* Phones: heading at the homepage hero size (one line each), and only the small photo, full width */
+@media (max-width: 860px) {
+  .ws .ws-hero .ws-hero__title { font-size: clamp(1.4rem, 7vw, 3rem); line-height: 1.1; margin-bottom: 20px; }
+  .ws-hero__title span { white-space: nowrap; }
+  .ws-hero__photos { height: auto; }
+  .ws .ws-hero .ws-hero__big { display: none; }
+  .ws .ws-hero .ws-hero__small { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0; display: block; }
+}
