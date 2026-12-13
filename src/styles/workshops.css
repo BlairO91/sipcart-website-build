@@ -86,7 +86,7 @@
 .ws-menu > div { grid-column: 1; grid-row: 1; }
 .ws-menu img { grid-column: 3; grid-row: 1; }
 .ws-menu__text { font-size: 1.1rem; line-height: 1.8; color: #222; margin-bottom: 14px; }
-@media (max-width: 860px) { .ws-menu > div, .ws-menu img { grid-column: 1; grid-row: auto; } }
+@media (max-width: 860px) { .ws-menu { grid-template-columns: 1fr; gap: 28px; } .ws-menu > div, .ws-menu img { grid-column: 1; grid-row: auto; } .ws-menu img { aspect-ratio: 4 / 3; } }
 
 /* ── About the Experience, then What's Included ── */
 .wsa3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -139,3 +139,15 @@
 .ws-hero__title span { display: block; text-wrap: balance; }
 .ws-hero__title-pink { color: var(--sc-blush); }
 .ws-hero__lead { max-width: 42rem; text-wrap: balance; }
+
+/* Desktop: How It Works and The Cocktail Menu take the height of their text; the photo fills it */
+@media (min-width: 769px) {
+  .ws .ws-how2.sc-mid-cta-grid { min-height: 0; height: auto; }
+  .ws .ws-how2 .sc-mid-cta-grid__img { position: relative; min-height: 0; height: auto; }
+  .ws .ws-how2 .sc-mid-cta-grid__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+}
+@media (min-width: 861px) {
+  .ws-menu { align-items: stretch; }
+  .ws-menu { align-items: center; }
+  .ws-menu img { aspect-ratio: auto; height: 0; min-height: max(100%, 380px); }
+}
