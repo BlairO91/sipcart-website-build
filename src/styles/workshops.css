@@ -175,3 +175,4 @@
   .ws .sc-section > .sc-section__sub { margin-left: 0; margin-right: 0; }
   .ws .ws-menu .wv-pills { justify-content: flex-start; }
 }
+@media (max-width: 860px) { .ws .ws-hero__lead { font-size: 1rem; } }
