@@ -14,7 +14,7 @@ import reviewBgImg from "@/assets/Photos/patrycja-jadach-qpR8meHYWKc-unsplash.we
 import sparkleIcon from "@/Icons/Untitled design - 2026-04-24T113823.919.png";
 import quoteIcon from "@/assets/Photos/Untitled design - 2026-04-19T182505.669.webp";
 import smallImg from "@/assets/Photos/margarita-tray.webp";
-import howImg from "@/assets/gallery-10.webp";
+import howImg from "@/assets/Photos/fernanda-cocktails.webp";
 import menuPhoto from "@/assets/Photos/dior-activation.webp";
 import { ADD_ONS, MENU_TEXT, InquirySection, LEAD, STEPS, THEMES, WORKSHOP, scrollToInquiry, useHomepageEffects } from "./workshops/shared";
 
@@ -82,9 +82,6 @@ const CocktailWorkshops = () => {
             <button type="button" className="sc-btn sc-btn--primary" onClick={scrollToInquiry}>
               Book a Workshop
             </button>
-            <p>
-              From <strong>${WORKSHOP.fromPrice}</strong> per person
-            </p>
           </div>
         </div>
         <div className="ws-hero__photos">
@@ -149,7 +146,7 @@ const CocktailWorkshops = () => {
       {/* How it works: homepage mid-page card layout, ruled steps from option 3 */}
       <section className="sc-mid-cta-grid ws-how2" id="how">
         <div className="sc-mid-cta-grid__img">
-          <img src={howImg} alt="Cocktails on The Sip Cart" loading="lazy" />
+          <img src={howImg} alt="Fern with a tray of passionfruit and dragonfruit margaritas" loading="lazy" />
         </div>
         <div className="sc-mid-cta-grid__content" style={{ backgroundImage: `url(${reviewBgImg})` }}>
           <div className="sc-mid-cta-grid__inner sc-reveal">
