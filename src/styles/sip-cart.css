@@ -1660,7 +1660,7 @@ textarea.sc-typeform__input {
 
 /* Logo bar spans the page container on wide screens */
 @media (min-width: 1100px) {
-  .sc-logo-bar__track { max-width: 70rem; padding: 0; justify-content: center; flex-wrap: wrap; gap: 2rem 3.75rem; }
+  .sc-logo-bar__track { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; justify-items: center; align-items: center; max-width: 90rem; padding: 0; gap: 2.25rem 2rem; }
 }
 
 /* ── Packages → quote generator link ── */
