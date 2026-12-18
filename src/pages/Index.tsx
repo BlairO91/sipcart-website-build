@@ -71,6 +71,11 @@ import photo14 from "@/assets/Photos/margarita-tray.webp";
 import photo15 from "@/assets/Photos/trinh-minh-th-9cPdsa-_7PI-unsplash.webp";
 import logoDior from "@/assets/logos/dior.webp";
 import logoHolt from "@/assets/logos/holt-renfrew.svg";
+import logoFisherPaykel from "@/assets/logos/fisher-paykel.webp";
+import logoLoewe from "@/assets/logos/loewe.webp";
+import logoMarriottBonvoy from "@/assets/logos/marriott-bonvoy.webp";
+import logoParfumsDeMarly from "@/assets/logos/parfums-de-marly.webp";
+import logoSephora from "@/assets/logos/sephora.webp";
 import logoShoppers from "@/assets/logos/shoppers-drug-mart.webp";
 import logoLandRover from "@/assets/logos/land-rover.webp";
 import logoBayview from "@/assets/logos/bayview-village.svg";
@@ -80,10 +85,15 @@ import logoJoie from "@/assets/logos/joie-de-vivre.webp";
 const brandLogos = [
   { src: logoBayview, name: "Bayview Village", h: "2.8rem" },
   { src: logoDior, name: "Dior", h: "2rem" },
+  { src: logoFisherPaykel, name: "Fisher & Paykel", h: "0.72rem" },
   { src: logoFreshWines, name: "Fresh Wines", h: "2rem" },
   { src: logoHolt, name: "Holt Renfrew", h: "1.15rem" },
   { src: logoJoie, name: "Joie de Vivre Pink Gin", h: "2.6rem" },
   { src: logoLandRover, name: "Land Rover", h: "2.6rem" },
+  { src: logoLoewe, name: "Loewe", h: "1.5rem" },
+  { src: logoMarriottBonvoy, name: "Marriott Bonvoy", h: "2.2rem" },
+  { src: logoParfumsDeMarly, name: "Parfums de Marly", h: "2.9rem" },
+  { src: logoSephora, name: "Sephora", h: "0.95rem" },
   { src: logoShoppers, name: "Shoppers Drug Mart", h: "1.6rem" },
 ];
 
