@@ -295,15 +295,3 @@ export const InquirySection = ({ className = "" }: { className?: string }) => {
     </section>
   );
 };
-
-/** Floating switcher so Blair and Fern can flip between the design options on staging. */
-export const OptionSwitcher = ({ current }: { current: 1 | 2 | 3 }) => (
-  <nav className="wv-switch" aria-label="Design options">
-    <span>Design option</span>
-    {[1, 2, 3].map((n) => (
-      <a key={n} href={`/cocktail-workshops/${n}`} aria-current={n === current ? "page" : undefined}>
-        {n}
-      </a>
-    ))}
-  </nav>
-);
