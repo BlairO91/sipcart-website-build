@@ -573,6 +573,7 @@ const Index = () => {
         <div className="sc-nav__inner">
           <img src={logo} alt="The Sip Cart logo" className="logo-img" style={{ height: 'clamp(3rem, 6vw, 5.5rem)' }} />
           <div className="sc-nav__links">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-current="page">Home</button>
             <button onClick={() => scrollTo("services")}>Services</button>
             <button onClick={() => scrollTo("packages")}>Packages</button>
             <a href="/cocktail-workshops">Workshops</a>
@@ -591,6 +592,7 @@ const Index = () => {
       <div className={`sc-mobile-menu${menuOpen ? " sc-mobile-menu--open" : ""}`}>
         <button className="sc-mobile-menu__close" onClick={() => setMenuOpen(false)} aria-label="Close menu">×</button>
         <div className="sc-mobile-menu__links">
+          <button onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); setMenuOpen(false); }}>Home</button>
           <button onClick={() => { scrollTo("services"); setMenuOpen(false); }}>Services</button>
           <button onClick={() => { scrollTo("packages"); setMenuOpen(false); }}>Packages</button>
           <a href="/cocktail-workshops">Workshops</a>
@@ -952,6 +954,7 @@ const Index = () => {
           </div>
 
           <div className="sc-footer__links">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Home</button>
             <button onClick={() => scrollTo("services")}>Services</button>
             <button onClick={() => scrollTo("packages")}>Packages</button>
             <a href="/cocktail-workshops">Workshops</a>

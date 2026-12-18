@@ -7,6 +7,7 @@ import footerTitle from "@/assets/Photos/Title (1920 x 400 px) (1920 x 250 px).w
 // homepage (Index.tsx), but section links go to "/#section" (Index scrolls to the hash on load).
 
 const LINKS = [
+  { label: "Home", href: "/" },
   { label: "Services", href: "/#services" },
   { label: "Packages", href: "/#packages" },
   { label: "Workshops", href: "/cocktail-workshops" },
