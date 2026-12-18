@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { saveLead } from "@/lib/lead";
 import { Instagram, Phone, Mail, Heart, PartyPopper, Briefcase, Cake, Gem, Wine, Sparkles, Quote, ChevronLeft, ChevronRight, Martini } from "lucide-react";
 import "../styles/sip-cart.css";
 import {
@@ -246,6 +247,15 @@ const QuoteForm = () => {
     setSubmitting(false);
 
     if (results.some((r) => r.status === "fulfilled")) {
+      saveLead({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        eventDate: formData.eventDate,
+        eventType: formData.eventType,
+        guests: formData.guests,
+        source: "inquiry-form",
+      });
       setSubmitted(true);
     } else {
       results.forEach((r) => r.status === "rejected" && console.error("Form submission failed:", r.reason));
@@ -263,6 +273,12 @@ const QuoteForm = () => {
           <p style={{ fontFamily: "var(--sc-body)", fontSize: "1.1rem", color: "#555" }}>
             We'll be in touch within 24–48 hours to discuss your event.
           </p>
+          <div className="sc-typeform__next">
+            <p>Want a ballpark price in the meantime? Build your bar and see an instant estimate. Your details are already filled in.</p>
+            <a className="sc-btn sc-btn--primary" href="/build-your-bar">
+              Get My Estimate
+            </a>
+          </div>
         </div>
       </div>
     );

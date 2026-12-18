@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { isIsoDate, loadLead, mapEventType, saveLead } from "@/lib/lead";
 import * as Popover from "@radix-ui/react-popover";
 import * as Select from "@radix-ui/react-select";
 import { DayPicker } from "react-day-picker";
@@ -61,6 +62,13 @@ const EMPTY: Data = {
   notes: "",
 };
 
+// EmailJS: Fern's notification uses the existing inquiry template. The client copy uses a
+// second template; leave CLIENT_TEMPLATE_ID empty to skip it.
+const EMAILJS_SERVICE = "service_6g62zty";
+const EMAILJS_KEY = "Emied8aa-JrZ-uZxp";
+const FERN_TEMPLATE_ID = "template_cd13zac";
+const CLIENT_TEMPLATE_ID = "";
+
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -73,6 +81,67 @@ const BuildYourBar = () => {
   const [showErrors, setShowErrors] = useState(false);
   const [openInfo, setOpenInfo] = useState<string | null>(null);
   const [dateOpen, setDateOpen] = useState(false);
+  // Contact gate: visitors who haven't sent the homepage form give their name and email
+  // first, and Fern is notified straight away, so an unfinished estimate isn't a lost lead.
+  const [leadSource, setLeadSource] = useState<"inquiry-form" | "generator" | null>(null);
+  const [gateSending, setGateSending] = useState(false);
+  const [gateErrors, setGateErrors] = useState(false);
+
+  useEffect(() => {
+    const lead = loadLead();
+    if (!lead) return;
+    const type = mapEventType(lead.eventType);
+    const guestsN = parseInt(lead.guests ?? "", 10);
+    setD((prev) => ({
+      ...prev,
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone ?? prev.phone,
+      eventDate: isIsoDate(lead.eventDate) ? lead.eventDate! : prev.eventDate,
+      guests: guestsN > 0 ? String(guestsN) : prev.guests,
+      eventType: type || prev.eventType,
+    }));
+    setLeadSource(lead.source);
+    if (type && lead.source === "inquiry-form") setStep(1);
+  }, []);
+
+  const startEstimate = () => {
+    if (!d.name.trim() || !isEmail(d.email)) {
+      setGateErrors(true);
+      return;
+    }
+    if (gateSending) return;
+    setGateSending(true);
+    const name = d.name.trim();
+    const email = d.email.trim();
+    // Fire and forget: the visitor moves on either way, and the full request is sent at the end.
+    const toNetlify = fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "form-name": "estimate-started", "bot-field": "", name, email }).toString(),
+    });
+    const toEmail = emailjs.send(
+      EMAILJS_SERVICE,
+      FERN_TEMPLATE_ID,
+      {
+        name,
+        email,
+        phone: "Not given yet",
+        eventDate: "Not given yet",
+        eventType: "Started Build Your Bar (estimate not finished yet)",
+        guests: "Not given yet",
+        budget: "Not given yet",
+        notes:
+          "This person started the Build Your Bar quote generator and gave their name and email. If they finish it, you'll get a second email with their full estimate. If not, this is their contact so you can follow up.",
+      },
+      EMAILJS_KEY,
+    );
+    Promise.allSettled([toNetlify, toEmail]).then((r) => r.forEach((x) => x.status === "rejected" && console.error("Early lead failed:", x.reason)));
+    saveLead({ name, email, source: "generator" });
+    setLeadSource("generator");
+    setGateSending(false);
+    setGateErrors(false);
+  };
 
   const set = <K extends keyof Data>(k: K, v: Data[K]) => setD((prev) => ({ ...prev, [k]: v }));
 
@@ -164,8 +233,8 @@ const BuildYourBar = () => {
       if (!res.ok) throw new Error(`Netlify form responded ${res.status}`);
     });
     const toEmail = emailjs.send(
-      "service_6g62zty",
-      "template_cd13zac",
+      EMAILJS_SERVICE,
+      FERN_TEMPLATE_ID,
       {
         name: fields.name,
         email: fields.email,
@@ -176,6 +245,7 @@ const BuildYourBar = () => {
         budget: `Estimate ${fields.estimateTotal}`,
         notes: [
           `BUILD YOUR BAR ESTIMATE`,
+          leadSource === "inquiry-form" ? "(Sent after their homepage inquiry)" : "",
           `Location: ${fields.location || "Not given"}`,
           `Hours: ${fields.hours} · Bartenders: ${fields.bartenders} · Bar cart: ${fields.barCart}`,
           "",
@@ -184,10 +254,34 @@ const BuildYourBar = () => {
           `Client notes: ${fields.notes}`,
         ].join("\n"),
       },
-      "Emied8aa-JrZ-uZxp",
+      EMAILJS_KEY,
     );
 
     const results = await Promise.allSettled([toNetlify, toEmail]);
+    if (CLIENT_TEMPLATE_ID && results.some((r) => r.status === "fulfilled")) {
+      // Client's own copy of the estimate. A failure here doesn't affect Fern's copy.
+      emailjs
+        .send(
+          EMAILJS_SERVICE,
+          CLIENT_TEMPLATE_ID,
+          {
+            to_name: fields.name.split(" ")[0],
+            to_email: fields.email,
+            eventType: fields.eventType,
+            eventDate: fields.eventDate ? format(parseISO(fields.eventDate), "EEEE, MMMM d, yyyy") : "To be confirmed",
+            location: fields.location || "To be confirmed",
+            guests: fields.guests,
+            hours: fields.hours,
+            package: fields.package,
+            addOns: fields.addOns,
+            breakdown: fields.breakdown,
+            estimateTotal: fields.estimateTotal,
+            disclaimer: DISCLAIMER,
+          },
+          EMAILJS_KEY,
+        )
+        .catch((e) => console.error("Client copy failed:", e));
+    }
     setSubmitting(false);
     if (results.some((r) => r.status === "fulfilled")) {
       setSubmitted(true);
@@ -272,7 +366,33 @@ const BuildYourBar = () => {
         </section>
       )}
 
-      {submitted ? (
+      {!submitted && !leadSource ? (
+        <main className="byb-layout">
+          <div className="byb-main">
+            <div className="byb-step byb-gate">
+              <h2>First, who's celebrating?</h2>
+              <p className="byb-hint">Add your name and email so Fern can follow up with your estimate. It takes about two minutes after that.</p>
+              <div className="byb-grid2">
+                <label className="byb-field">
+                  <span>Full name</span>
+                  <input type="text" autoComplete="name" value={d.name} onChange={(e) => set("name", e.target.value)} autoFocus />
+                  {gateErrors && !d.name.trim() && <p className="byb-error">Enter your name.</p>}
+                </label>
+                <label className="byb-field">
+                  <span>Email</span>
+                  <input type="email" autoComplete="email" value={d.email} onChange={(e) => set("email", e.target.value)} onKeyDown={(e) => e.key === "Enter" && startEstimate()} />
+                  {gateErrors && !isEmail(d.email) && <p className="byb-error">Enter a valid email.</p>}
+                </label>
+              </div>
+              <div className="byb-nav">
+                <button type="button" className="sc-btn sc-btn--primary" onClick={startEstimate} disabled={gateSending}>
+                  Start my estimate
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      ) : submitted ? (
         <main className="byb-done">
           <h2>Here's your estimate, {d.name.trim().split(" ")[0]}!</h2>
           <p className="byb-summary byb-summary--center">
@@ -282,7 +402,7 @@ const BuildYourBar = () => {
           </p>
           <Estimate full />
           <p className="byb-done__msg">
-            A copy is on its way to Fern. She'll review your details and get back to you within 24–48 hours to confirm availability and your final quote.
+            {CLIENT_TEMPLATE_ID ? "We've emailed you a copy, and Fern has one too." : "A copy is on its way to Fern."} She'll review your details and get back to you within 24–48 hours to confirm availability and your final quote.
           </p>
           <p className="byb-disclaimer">{DISCLAIMER}</p>
           <a className="sc-btn sc-btn--primary" href="/">
