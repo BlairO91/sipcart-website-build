@@ -94,9 +94,9 @@ const CocktailWorkshops = () => {
       <section className="sc-review-snippet" style={{ backgroundImage: `url(${reviewBgImg})` }}>
         <div className="sc-review-snippet__card sc-reveal">
           <img src={quoteIcon} className="sc-review-snippet__quote-icon" alt="" />
-          <blockquote>If you are looking for an elevated bartending experience with delicious and beautiful looking drinks, The Sip Cart is exactly what you need!</blockquote>
+          <blockquote>We loved having the Sip Cart at our event. From the minute we started to plan our event they were professional, thoughtful and creative! The services was exceptional and they helped to create a unique and engaging atmosphere for all of our guests. We would highly recommend them for any event you are hosting! They truly provided an elevated experience.</blockquote>
           <img src={quoteIcon} className="sc-review-snippet__quote-icon sc-review-snippet__quote-icon--end" alt="" />
-          <p className="sc-review-snippet__name">— Victoria G.</p>
+          <p className="sc-review-snippet__name">— Jennie K.</p>
         </div>
       </section>
 
