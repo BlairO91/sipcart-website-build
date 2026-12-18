@@ -6,7 +6,7 @@ import birthdayImg from "@/assets/workshops/birthday.webp";
 import bacheloretteImg from "@/assets/workshops/bachelorette.webp";
 import bridalImg from "@/assets/workshops/bridal.webp";
 import corporateImg from "@/assets/workshops/corporate.webp";
-import seasonalImg from "@/assets/workshops/seasonal.webp";
+import seasonalImg from "@/assets/workshops/seasonal-holiday.webp";
 import icon3 from "@/Icons/3.png";
 import icon4 from "@/Icons/4.png";
 import icon5 from "@/Icons/5.png";
