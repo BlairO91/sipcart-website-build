@@ -1,7 +1,7 @@
 import { RefObject, useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import BrandedDatePicker from "@/components/BrandedDatePicker";
-import girlsNightImg from "@/assets/workshops/girls-night-margaritas.webp";
+import girlsNightImg from "@/assets/workshops/girls-night-in.webp";
 import birthdayImg from "@/assets/workshops/birthday.webp";
 import bacheloretteImg from "@/assets/workshops/bachelorette.webp";
 import bridalImg from "@/assets/workshops/bridal.webp";
