@@ -19,7 +19,7 @@ import icon10 from "@/Icons/10.png";
 
 export const WORKSHOP = {
   fromPrice: 80, // per person, alcohol not included
-  minGuests: 6, // CONFIRM with Fern: her doc suggests 6–8
+  minGuests: 8, // Fern, Dec 17
 };
 
 export const LEAD =

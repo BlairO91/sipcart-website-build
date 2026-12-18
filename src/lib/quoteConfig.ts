@@ -9,11 +9,11 @@ export const QUOTE_SETTINGS = {
   extraHourRate: 80, // per bartender, per extra hour
   barCartRate: 250,
   serviceFee: 300, // CONFIRM: "Event Service / Preparation Fee — confirm inclusion"
-  serviceFeeEnabled: true, // CONFIRM
+  serviceFeeEnabled: false, // Fern, Dec 17: no separate fee; the $300 is per bartender for 4 hours
   minimumBooking: 1000, // CONFIRM: proposed minimum, shown as a soft note only
-  guestsPerBartender: 50, // CONFIRM: used for the suggested bartender count
+  guestsPerBartender: 40, // Fern, Dec 17: 1 bartender per 40 guests
   travelIncludedKm: 40, // travel beyond this is quoted separately
-  gratuityNote: "", // CONFIRM: e.g. "Gratuity is not included." — empty hides it
+  gratuityNote: "", // Fern, Dec 17: no gratuity
   maxHours: 8,
   maxBartenders: 12,
 };
